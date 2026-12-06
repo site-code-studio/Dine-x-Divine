@@ -1,1 +1,2189 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Dine X Divine (Café &amp; Salon) — डाइन एक्स डिवाइन · Deoghar</title>
+  <meta name="description" content="Mobile-first editorial demo website for Dine X Divine (Café & Salon) — Deoghar's First Café × Salon on SSM Jalan Rd, near Bajla Chowk, Deoghar, Jharkhand." />
 
+  <!-- Google Fonts: Cormorant Garamond, DM Sans, Noto Sans Devanagari, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            parchment: '#F6F7F4',
+            surface: '#ECEFE8',
+            card: '#FFFFFF',
+            charcoal: '#111411',
+            charcoalSoft: '#222822',
+            secondary: '#3B423B',
+            muted: '#5F685F',
+            algae: '#2F5233',
+            algaeDark: '#1E3821',
+            algaeSoft: '#E4EDE5',
+            algaeLight: '#4A7856',
+            hairline: '#D5DBD2'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', '"Noto Sans Devanagari"', 'system-ui', 'sans-serif'],
+            hindi: ['"Noto Sans Devanagari"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Mobile-first base & subtle paper grain */
+    html, body {
+      background-color: #F6F7F4;
+      color: #111411;
+      font-family: 'DM Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 70;
+      opacity: 0.028;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    ::selection {
+      background-color: #2F5233;
+      color: #F6F7F4;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .safe-bottom {
+      padding-bottom: max(0.65rem, env(safe-area-inset-bottom));
+    }
+
+    /* Cart bounce micro-interaction */
+    @keyframes cartBounce {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.16); }
+      75% { transform: scale(0.95); }
+      100% { transform: scale(1); }
+    }
+    .cart-bounce {
+      animation: cartBounce 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Thermal receipt serrated zig-zag bottom */
+    .receipt-paper {
+      background-color: #FFFFFF;
+      position: relative;
+      box-shadow: 0 20px 44px -16px rgba(17, 20, 17, 0.16);
+    }
+    .receipt-paper::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -10px;
+      width: 100%;
+      height: 10px;
+      background:
+        linear-gradient(-45deg, transparent 5px, #FFFFFF 0),
+        linear-gradient(45deg, transparent 5px, #FFFFFF 0);
+      background-repeat: repeat-x;
+      background-size: 10px 10px;
+      filter: drop-shadow(0 3px 2px rgba(17, 20, 17, 0.06));
+    }
+
+    @keyframes tearOut {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(30px) rotate(-2deg); opacity: 0; }
+    }
+    @keyframes printIn {
+      0% { transform: translateY(-20px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+    .receipt-tearing { animation: tearOut 0.28s ease-in forwards; }
+    .receipt-printing { animation: printIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    /* Pulsing map pin */
+    @keyframes pinPulse {
+      0% { transform: scale(0.9); opacity: 0.75; }
+      70% { transform: scale(2.35); opacity: 0; }
+      100% { transform: scale(2.35); opacity: 0; }
+    }
+    .pin-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pinPulse 2.2s infinite;
+    }
+
+    .grab-card {
+      cursor: grab;
+      user-select: none;
+      touch-action: pan-y;
+    }
+    .grab-card:active { cursor: grabbing; }
+  </style>
+</head>
+<body class="bg-parchment text-charcoal pb-24 md:pb-0">
+
+  <!-- 1. TOP NOTICE BANNER -->
+  <div class="bg-charcoal text-parchment/90 text-[11px] sm:text-xs py-2 px-4 border-b border-charcoalSoft">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-center sm:justify-between gap-2 text-center sm:text-left">
+      <span class="font-mono tracking-tight">
+        Independent editorial demo · डाइन एक्स डिवाइन, देवघर · Not the official website
+      </span>
+      <a href="#footer" class="underline decoration-algaeLight underline-offset-4 hover:text-white transition-colors font-medium">
+        Read the note →
+      </a>
+    </div>
+  </div>
+
+  <!-- 2. STICKY HEADER -->
+  <header class="sticky top-0 z-40 bg-parchment/92 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Wordmark -->
+      <a href="#top" class="flex flex-col leading-none group min-h-[44px] justify-center">
+        <span class="font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-charcoal group-hover:text-algae transition-colors">
+          Dine <span class="italic text-algae">X</span> Divine
+        </span>
+        <span class="font-hindi text-[10px] sm:text-[11px] text-muted tracking-wide mt-0.5">
+          डाइन एक्स डिवाइन · Café &amp; Salon
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-6 lg:gap-7 text-sm font-medium text-secondary">
+        <a href="#spaces" class="hover:text-algae transition-colors py-2">Spaces</a>
+        <a href="#bento-gallery" class="hover:text-algae transition-colors py-2">Gallery</a>
+        <a href="#salon" class="hover:text-algae transition-colors py-2">Salon</a>
+        <a href="#menu" class="hover:text-algae transition-colors py-2">Menu</a>
+        <a href="#reviews" class="hover:text-algae transition-colors py-2">Reviews</a>
+        <a href="#visit" class="hover:text-algae transition-colors py-2">Visit</a>
+      </nav>
+
+      <!-- Live Bouncing Order Pill -->
+      <button
+        id="navOrderBtn"
+        type="button"
+        onclick="openOrderDrawer()"
+        class="inline-flex items-center gap-2 bg-charcoal text-parchment hover:bg-algae transition-colors px-4 min-h-[44px] rounded-full text-xs sm:text-sm font-semibold shadow-sm"
+        aria-label="Open your order"
+      >
+        <span>Order</span>
+        <span id="navCartCount" class="font-mono text-xs bg-parchment/20 px-2 py-0.5 rounded-full">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 3. HERO SECTION -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-14 md:pt-14 md:pb-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-9 lg:gap-12 items-center">
+        <!-- Left Editorial Copy (7 cols) -->
+        <div class="lg:col-span-7 space-y-5">
+          <!-- Dynamic IST Status Pill & Positioning Badge -->
+          <div class="flex flex-wrap items-center gap-2 text-[11px] sm:text-xs font-mono">
+            <span id="heroOpenStatus" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-algaeSoft text-algae border border-algae/25 font-medium">
+              <span class="w-2 h-2 rounded-full bg-algae animate-pulse"></span>
+              Open daily · 11 AM – 10:30 PM
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface border border-hairline text-charcoal font-medium">
+              ✦ Deoghar's First Café × Salon
+            </span>
+          </div>
+
+          <!-- Display Serif Headline -->
+          <div class="space-y-1.5">
+            <p class="font-hindi text-xs sm:text-sm font-medium text-algae">
+              स्वाद, सुकून और स्टाइल · SSM Jalan Rd, Deoghar
+            </p>
+            <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-semibold leading-[0.96] tracking-tight text-charcoal">
+              Dine and <span class="italic font-normal text-algae">Unwind</span>
+            </h1>
+          </div>
+
+          <!-- Concise Intro -->
+          <p class="text-base sm:text-lg text-secondary max-w-xl leading-relaxed">
+            Shaded garden courtyard tables, an air-conditioned indoor café, sizzling platters, thin-crust pizzas, Mexican tacos, North Indian gravies, and a modern unisex salon—all behind one door near Bajla Chowk.
+          </p>
+
+          <!-- Primary CTAs -->
+          <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
+            <a
+              href="#menu"
+              class="inline-flex items-center justify-center gap-2 bg-charcoal text-parchment hover:bg-algae transition-colors px-6 min-h-[48px] rounded-full text-sm font-semibold shadow-sm"
+            >
+              Start an Order · आर्डर करें
+              <span aria-hidden="true">→</span>
+            </a>
+            <a
+              href="https://www.google.com/maps/dir/?api=1&destination=24.48435060,86.69424040"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 bg-card text-charcoal border border-hairline hover:border-algae hover:text-algae transition-colors px-6 min-h-[48px] rounded-full text-sm font-semibold"
+            >
+              Directions · रास्ता देखें
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              href="#visit"
+              class="inline-flex items-center justify-center gap-2 bg-algaeSoft text-algae border border-algae/25 hover:bg-algae hover:text-parchment transition-colors px-6 min-h-[48px] rounded-full text-sm font-semibold"
+            >
+              Contact Us · संपर्क करें
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <!-- Quick Meta Strip -->
+          <div class="pt-4 border-t border-hairline flex flex-wrap gap-x-4 gap-y-1.5 text-[11px] sm:text-xs text-muted font-mono">
+            <span>★ 4.2 Google (187 votes)</span>
+            <span>·</span>
+            <span>₹400 – ₹600</span>
+            <span>·</span>
+            <span>Garden Courtyard &amp; AC Café</span>
+            <span>·</span>
+            <span>Unisex Salon</span>
+          </div>
+        </div>
+
+        <!-- Right Touch-Swipeable 4-Card Hero Photo Deck (5 cols) -->
+        <div class="lg:col-span-5 flex flex-col items-center">
+          <div class="w-full max-w-sm">
+            <div class="flex items-center justify-between text-xs font-mono text-muted mb-2.5 px-1">
+              <span>Swipe or tap card</span>
+              <span id="heroCardCounter">01 / 04</span>
+            </div>
+
+            <div id="heroCardStack" class="relative h-[370px] sm:h-[420px] w-full select-none">
+              <!-- Cards rendered by JS -->
+            </div>
+
+            <div class="flex items-center justify-center gap-3 mt-4">
+              <button type="button" onclick="prevHeroCard()" class="px-5 min-h-[44px] rounded-full border border-hairline bg-card hover:border-algae text-charcoal text-xs font-mono transition-colors" aria-label="Previous photo">← Prev</button>
+              <button type="button" onclick="nextHeroCard()" class="px-5 min-h-[44px] rounded-full border border-hairline bg-card hover:border-algae text-charcoal text-xs font-mono transition-colors" aria-label="Next photo">Next →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FOUR SPACES SWITCHER (#spaces) -->
+    <section id="spaces" class="reveal border-t border-hairline bg-surface/70 py-14 md:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-algae mb-1.5">Four spaces · एक ही छत के नीचे</p>
+            <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-charcoal">
+              Behind one door on <span class="italic font-normal text-algae">SSM Jalan Rd.</span>
+            </h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="changeSpace(-1)" class="w-11 h-11 rounded-full border border-hairline bg-card hover:border-algae text-charcoal flex items-center justify-center transition-colors" aria-label="Previous space">←</button>
+            <span id="spaceCounter" class="font-mono text-xs px-2 text-muted">01 / 04</span>
+            <button type="button" onclick="changeSpace(1)" class="w-11 h-11 rounded-full border border-hairline bg-card hover:border-algae text-charcoal flex items-center justify-center transition-colors" aria-label="Next space">→</button>
+          </div>
+        </div>
+
+        <!-- Horizontal Scroll-Snap Space Pills -->
+        <div id="spacePills" class="flex items-center gap-2 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-2 mb-5"></div>
+
+        <!-- Active Space Card with Giant Subtle Hindi Watermark -->
+        <div id="spaceCard" class="relative overflow-hidden grid grid-cols-1 md:grid-cols-12 gap-6 bg-card border border-hairline rounded-3xl p-5 sm:p-7 shadow-sm"></div>
+      </div>
+    </section>
+
+    <!-- 5. EDITORIAL AMBIENCE BENTO GRID (#bento-gallery) -->
+    <section id="bento-gallery" class="reveal border-t border-hairline py-14 md:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-algae mb-1.5">Inside Dine X Divine · झलकियाँ</p>
+            <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-charcoal">
+              Six corners, <span class="italic font-normal text-algae">one calm vibe.</span>
+            </h2>
+          </div>
+          <p class="font-mono text-xs text-muted">Tap any frame to inspect</p>
+        </div>
+
+        <!-- Responsive 6-Photo Asymmetric Bento Grid -->
+        <div id="bentoGrid" class="grid grid-cols-2 md:grid-cols-12 gap-3 sm:gap-4"></div>
+      </div>
+    </section>
+
+    <!-- 6. SALON & LOUNGE SPOTLIGHT (#salon) -->
+    <section id="salon" class="reveal border-t border-hairline bg-surface/70 py-14 md:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <!-- Left Copy & WhatsApp CTAs -->
+          <div class="lg:col-span-6 space-y-5">
+            <p class="font-mono text-xs uppercase tracking-widest text-algae">The Divine Salon · सैलून स्टूडियो</p>
+            <h2 class="font-serif text-4xl sm:text-5xl font-semibold leading-tight text-charcoal">
+              Stay for coffee, <span class="italic font-normal text-algae">refresh</span> in style.
+            </h2>
+            <p class="text-secondary leading-relaxed text-sm sm:text-base">
+              Book a fresh haircut, blowout, hair spa, or festive makeover in our minimalist white-arched unisex salon studio—then step straight into our sunlit courtyard for cold coffee and thin-crust pizza.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-3 pt-1">
+              <button
+                type="button"
+                onclick="openWhatsAppEnquiry('salon')"
+                class="inline-flex items-center justify-center gap-2 bg-charcoal text-parchment hover:bg-algae transition-colors px-6 min-h-[48px] rounded-full text-sm font-semibold shadow-sm"
+              >
+                Book Salon Slot ↗
+              </button>
+              <button
+                type="button"
+                onclick="openWhatsAppEnquiry('event')"
+                class="inline-flex items-center justify-center gap-2 bg-card border border-hairline hover:border-algae text-charcoal hover:text-algae transition-colors px-6 min-h-[48px] rounded-full text-sm font-semibold"
+              >
+                Plan a Birthday / Event ↗
+              </button>
+            </div>
+            <p class="text-[11px] font-mono text-muted">
+              Opens a pre-filled WhatsApp message directly to +91 88772 22288.
+            </p>
+          </div>
+
+          <!-- Right Swipeable 3-Card Salon Deck -->
+          <div class="lg:col-span-6">
+            <div class="bg-card border border-hairline rounded-3xl p-5 sm:p-6 shadow-sm">
+              <div class="flex items-center justify-between text-xs font-mono text-muted mb-3">
+                <span>Swipe or tap card</span>
+                <span id="salonCounter">01 / 03</span>
+              </div>
+
+              <div id="salonDeck" class="grab-card rounded-2xl overflow-hidden border border-hairline bg-surface"></div>
+
+              <div class="flex items-center justify-between mt-4">
+                <div id="salonDots" class="flex items-center gap-2"></div>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="changeSalonCard(-1)" class="w-11 h-11 rounded-full border border-hairline hover:border-algae text-charcoal flex items-center justify-center text-sm transition-colors" aria-label="Previous salon card">←</button>
+                  <button type="button" onclick="changeSalonCard(1)" class="w-11 h-11 rounded-full border border-hairline hover:border-algae text-charcoal flex items-center justify-center text-sm transition-colors" aria-label="Next salon card">→</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. COMPLETE RECTIFIED INTERACTIVE MENU (#menu) -->
+    <section id="menu" class="reveal border-t border-hairline py-14 md:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div class="max-w-2xl">
+            <p class="font-mono text-xs uppercase tracking-widest text-algae mb-1.5">The Menu · मेन्यू</p>
+            <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-charcoal mb-2">
+              Order for <span class="italic font-normal text-algae">delivery, takeaway or dine-in.</span>
+            </h2>
+            <p class="text-secondary text-sm sm:text-base">
+              Browse our complete printed menu. Tap <strong class="text-charcoal">+ Add</strong> on any dish and send your itemized order straight to Dine X Divine on WhatsApp.
+            </p>
+          </div>
+          <!-- Veg / Non-Veg Legend -->
+          <div class="flex items-center gap-3 text-xs font-mono text-muted shrink-0">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded-[2px] border border-green-700 bg-white flex items-center justify-center"><span class="w-1.5 h-1.5 rounded-full bg-green-700"></span></span>
+              Veg
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded-[2px] border border-red-600 bg-white flex items-center justify-center"><span class="w-1.5 h-1.5 rounded-full bg-red-600"></span></span>
+              Non-Veg
+            </span>
+          </div>
+        </div>
+
+        <!-- Sticky Search, Veg/Non-Veg Filter & 8 Scrollable Category Tabs -->
+        <div class="sticky top-16 z-30 bg-parchment/95 backdrop-blur-md py-3.5 -mx-4 px-4 sm:mx-0 sm:px-0 border-b border-hairline mb-6 space-y-3">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <!-- Search Input (searches across ALL 8 tabs) -->
+            <div class="relative flex-1 max-w-md">
+              <input
+                id="menuSearch"
+                type="text"
+                placeholder="Search sizzler, tacos, pasta, pizza, paneer, biryani..."
+                class="w-full min-h-[44px] bg-card border border-hairline focus:border-algae focus:outline-none rounded-full pl-10 pr-10 text-sm text-charcoal placeholder:text-muted/70 transition-colors"
+                oninput="handleSearch(this.value)"
+              />
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted text-sm" aria-hidden="true">⌕</span>
+              <button
+                id="clearSearchBtn"
+                type="button"
+                onclick="clearSearch()"
+                class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full text-xs font-mono text-muted hover:text-charcoal flex items-center justify-center"
+                aria-label="Clear search"
+              >
+                ✕
+              </button>
+            </div>
+
+            <!-- Veg / Non-Veg / All Filter Pills -->
+            <div id="dietaryFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar snap-x"></div>
+          </div>
+
+          <!-- Horizontally Scrollable 8 Category Tabs -->
+          <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-0.5"></div>
+        </div>
+
+        <!-- Search status note when searching globally -->
+        <div id="searchBanner" class="hidden mb-4 text-xs font-mono text-algae bg-algaeSoft border border-algae/20 px-4 py-2 rounded-xl flex items-center justify-between">
+          <span id="searchBannerText"></span>
+          <button type="button" onclick="clearSearch()" class="underline font-semibold ml-3">Clear</button>
+        </div>
+
+        <!-- Menu Sections Container -->
+        <div id="menuSections" class="space-y-8"></div>
+
+        <!-- Empty State -->
+        <div id="menuEmptyState" class="hidden text-center py-12 bg-card border border-hairline rounded-3xl px-4">
+          <p class="font-serif text-2xl text-charcoal mb-1.5">No dishes match your filters.</p>
+          <p class="text-xs sm:text-sm text-muted mb-4">Try clearing your search or switching Veg / Non-Veg filters.</p>
+          <button type="button" onclick="resetMenuFilters()" class="px-6 min-h-[44px] rounded-full bg-charcoal text-parchment text-xs font-mono hover:bg-algae transition-colors">
+            Reset all filters
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. WORD OF MOUTH & TEARABLE THERMAL RECEIPT (#reviews) -->
+    <section id="reviews" class="reveal border-t border-hairline bg-surface/70 py-14 md:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="mb-10">
+          <p class="font-mono text-xs uppercase tracking-widest text-algae mb-1.5">Word of mouth · लोगों की ज़ुबानी</p>
+          <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-charcoal">
+            187 ratings, <span class="italic font-normal text-algae">and counting.</span>
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-8 lg:gap-10 items-start">
+          <!-- Left: Google Rating Card + Most Mentioned -->
+          <div class="space-y-5">
+            <div class="bg-card border border-hairline rounded-3xl p-6 sm:p-7 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-hairline">
+                <div>
+                  <span class="font-mono text-xs uppercase tracking-wider text-muted">Google Rating</span>
+                  <div class="flex items-baseline gap-2 mt-1">
+                    <span class="font-serif text-5xl font-bold text-charcoal">4.2</span>
+                    <span class="font-mono text-sm text-muted">/ 5</span>
+                  </div>
+                  <div class="text-algae text-lg tracking-widest mt-1" aria-label="4.2 out of 5 stars">★★★★☆</div>
+                </div>
+                <div class="text-left sm:text-right font-mono text-xs space-y-1.5 text-muted">
+                  <div class="inline-block bg-algaeSoft text-algae border border-algae/20 px-3 py-1 rounded-full font-semibold">
+                    Deoghar's First Café × Salon
+                  </div>
+                  <div>187 verified votes</div>
+                  <div>₹400 – ₹600</div>
+                </div>
+              </div>
+
+              <div class="pt-5">
+                <h3 class="font-mono text-xs uppercase tracking-wider text-muted mb-3.5">
+                  Most mentioned in reviews
+                </h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                  <span class="px-3.5 py-2.5 rounded-xl bg-parchment border border-hairline text-xs font-medium text-charcoal flex items-center justify-between"><span>Paneer Tikka</span><span class="font-mono text-[10px] text-algae">★</span></span>
+                  <span class="px-3.5 py-2.5 rounded-xl bg-parchment border border-hairline text-xs font-medium text-charcoal flex items-center justify-between"><span>Outdoor Seating</span><span class="font-mono text-[10px] text-algae">★</span></span>
+                  <span class="px-3.5 py-2.5 rounded-xl bg-parchment border border-hairline text-xs font-medium text-charcoal flex items-center justify-between"><span>Thin-Crust Pizza</span><span class="font-mono text-[10px] text-algae">★</span></span>
+                  <span class="px-3.5 py-2.5 rounded-xl bg-parchment border border-hairline text-xs font-medium text-charcoal flex items-center justify-between"><span>Coffee &amp; Shakes</span><span class="font-mono text-[10px] text-algae">★</span></span>
+                  <span class="px-3.5 py-2.5 rounded-xl bg-parchment border border-hairline text-xs font-medium text-charcoal flex items-center justify-between"><span>Great Service</span><span class="font-mono text-[10px] text-algae">★</span></span>
+                  <span class="px-3.5 py-2.5 rounded-xl bg-parchment border border-hairline text-xs font-medium text-charcoal flex items-center justify-between"><span>Cosy Atmosphere</span><span class="font-mono text-[10px] text-algae">★</span></span>
+                  <span class="px-3.5 py-2.5 rounded-xl bg-parchment border border-hairline text-xs font-medium text-charcoal flex items-center justify-between"><span>Sizzlers &amp; Fondue</span><span class="font-mono text-[10px] text-algae">★</span></span>
+                  <span class="px-3.5 py-2.5 rounded-xl bg-parchment border border-hairline text-xs font-medium text-charcoal flex items-center justify-between"><span>Veg Selection</span><span class="font-mono text-[10px] text-algae">★</span></span>
+                  <span class="px-3.5 py-2.5 rounded-xl bg-parchment border border-hairline text-xs font-medium text-charcoal flex items-center justify-between"><span>Brunch &amp; Dinner</span><span class="font-mono text-[10px] text-algae">★</span></span>
+                </div>
+              </div>
+            </div>
+
+            <p class="text-xs font-mono text-muted leading-relaxed px-1">
+              Ratings and guest highlights are curated from public Deoghar dining listings for this editorial demo.
+            </p>
+          </div>
+
+          <!-- Right: Thermal Paper Billing Counter Review Printer -->
+          <div class="w-full max-w-md mx-auto lg:mx-0">
+            <div class="mb-4 text-center lg:text-left">
+              <h3 class="font-serif text-2xl font-semibold text-charcoal">
+                Fresh from <span class="italic font-normal text-algae">the billing counter.</span>
+              </h3>
+              <p class="text-xs text-muted mt-1">
+                Guest reviews printed like counter bills. Tear one off to print the next.
+              </p>
+            </div>
+
+            <div class="bg-charcoal rounded-t-2xl px-5 py-3 flex items-center justify-between text-[10px] font-mono text-parchment/90 border-b border-charcoalSoft">
+              <span class="tracking-wider">DINE X DIVINE · COUNTER 1</span>
+              <div class="flex items-center gap-3">
+                <span class="flex items-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-algaeLight"></span>
+                  PWR
+                </span>
+                <span class="flex items-center gap-1">
+                  <span id="printerFeedLed" class="w-1.5 h-1.5 rounded-full bg-algaeSoft/60 transition-colors"></span>
+                  FEED
+                </span>
+              </div>
+            </div>
+            <div class="h-2 bg-charcoalSoft mx-2 shadow-inner"></div>
+
+            <div id="receiptContainer" class="mx-3 receipt-paper border-x border-hairline px-5 sm:px-6 py-6 font-mono text-xs text-charcoal"></div>
+
+            <div class="mt-8 flex items-center justify-between gap-4">
+              <button
+                type="button"
+                onclick="tearAndPrintReceipt()"
+                class="flex-1 bg-charcoal text-parchment hover:bg-algae transition-colors min-h-[48px] px-5 rounded-full text-xs font-mono font-semibold flex items-center justify-center gap-2 shadow-sm"
+              >
+                <span>Tear &amp; print next ✂</span>
+              </button>
+              <span id="receiptCounter" class="font-mono text-xs text-muted px-2">1 / 4</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. VISIT US & ILLUSTRATIVE SVG MAP (#visit) -->
+    <section id="visit" class="reveal border-t border-hairline py-14 md:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="mb-8">
+          <p class="font-mono text-xs uppercase tracking-widest text-algae mb-1.5">Visit us · यहाँ आइए</p>
+          <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-charcoal">
+            Find us near <span class="italic font-normal text-algae">Bajla Chowk.</span>
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+          <!-- Left Address & Controls -->
+          <div class="lg:col-span-5 bg-card border border-hairline rounded-3xl p-6 sm:p-7 flex flex-col justify-between space-y-5">
+            <div class="space-y-4">
+              <div>
+                <h3 class="font-mono text-xs uppercase tracking-wider text-muted mb-1.5">Address</h3>
+                <p class="text-base font-medium text-charcoal leading-relaxed">
+                  Infront of Kartikey Option Plaza,<br />
+                  SSM Jalan Rd, Near Bajla Chowk,<br />
+                  Deoghar, Jharkhand 814112
+                </p>
+              </div>
+
+              <div class="grid grid-cols-2 gap-4 pt-3 border-t border-hairline">
+                <div>
+                  <h3 class="font-mono text-xs uppercase tracking-wider text-muted mb-1">Hours</h3>
+                  <p class="text-sm font-medium text-charcoal">Daily, 11 AM – 10:30 PM</p>
+                </div>
+                <div>
+                  <h3 class="font-mono text-xs uppercase tracking-wider text-muted mb-1">Phone &amp; WhatsApp</h3>
+                  <a href="tel:+918877222288" class="text-sm font-semibold text-algae hover:underline">+91 88772 22288</a>
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-hairline">
+                <h3 class="font-mono text-xs uppercase tracking-wider text-muted mb-2.5">Features</h3>
+                <div class="flex flex-wrap gap-1.5 text-[11px] font-mono">
+                  <span class="px-2.5 py-1 rounded-full bg-parchment border border-hairline text-charcoal">Outdoor Seating</span>
+                  <span class="px-2.5 py-1 rounded-full bg-parchment border border-hairline text-charcoal">Indoor AC Café</span>
+                  <span class="px-2.5 py-1 rounded-full bg-parchment border border-hairline text-charcoal">Unisex Salon</span>
+                  <span class="px-2.5 py-1 rounded-full bg-parchment border border-hairline text-charcoal">Wi-Fi</span>
+                  <span class="px-2.5 py-1 rounded-full bg-parchment border border-hairline text-charcoal">Delivery</span>
+                  <span class="px-2.5 py-1 rounded-full bg-parchment border border-hairline text-charcoal">Takeaway</span>
+                  <span class="px-2.5 py-1 rounded-full bg-parchment border border-hairline text-charcoal">Table Booking</span>
+                  <span class="px-2.5 py-1 rounded-full bg-parchment border border-hairline text-charcoal">Cards Accepted</span>
+                  <span class="px-2.5 py-1 rounded-full bg-parchment border border-hairline text-charcoal">Birthdays &amp; Events</span>
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-hairline">
+                <div class="flex items-center justify-between gap-3">
+                  <span class="text-xs text-muted">How far is Dine X Divine from you?</span>
+                  <button
+                    type="button"
+                    onclick="measureDistance()"
+                    class="text-xs font-mono font-semibold text-algae hover:underline min-h-[44px] px-2 shrink-0"
+                  >
+                    Measure Distance
+                  </button>
+                </div>
+                <p id="distanceResult" class="text-xs font-mono text-algae mt-1 hidden"></p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2.5 pt-1">
+              <a
+                href="https://www.google.com/maps/dir/?api=1&destination=24.48435060,86.69424040"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="col-span-2 sm:flex-1 inline-flex items-center justify-center bg-charcoal text-parchment hover:bg-algae transition-colors px-4 min-h-[44px] rounded-full text-xs font-semibold"
+              >
+                Get Directions ↗
+              </a>
+              <a
+                href="tel:+918877222288"
+                class="inline-flex items-center justify-center bg-parchment border border-hairline hover:border-algae text-charcoal transition-colors px-4 min-h-[44px] rounded-full text-xs font-semibold"
+              >
+                Call
+              </a>
+              <button
+                type="button"
+                onclick="copyText('Infront of Kartikey Option Plaza, SSM Jalan Rd, Near Bajla Chowk, Deoghar, Jharkhand 814112', 'Address copied to clipboard!')"
+                class="inline-flex items-center justify-center bg-parchment border border-hairline hover:border-algae text-charcoal transition-colors px-4 min-h-[44px] rounded-full text-xs font-semibold"
+              >
+                Copy Address
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Custom Illustrative SVG Street Map (Black & Algae Green Palette) -->
+          <div class="lg:col-span-7 bg-card border border-hairline rounded-3xl p-4 sm:p-6 flex flex-col justify-between">
+            <div class="relative w-full h-[300px] sm:h-[380px] rounded-2xl overflow-hidden bg-surface border border-hairline">
+              <svg viewBox="0 0 640 400" class="w-full h-full object-cover" role="img" aria-label="Illustrative street map of SSM Jalan Rd, Bajla Chowk, and Kartikey Option Plaza in Deoghar">
+                <rect width="640" height="400" fill="#F0F2EC" />
+                <rect x="32" y="28" width="184" height="114" rx="12" fill="#E3E7DE" />
+                <rect x="262" y="28" width="194" height="114" rx="12" fill="#E3E7DE" />
+                <rect x="492" y="28" width="118" height="114" rx="12" fill="#D5E3D7" />
+                <rect x="32" y="212" width="184" height="148" rx="12" fill="#E3E7DE" />
+                <rect x="262" y="212" width="194" height="148" rx="12" fill="#E3E7DE" />
+                <rect x="492" y="212" width="118" height="148" rx="12" fill="#E3E7DE" />
+
+                <!-- SSM Jalan Rd -->
+                <path d="M 0 176 L 640 176" stroke="#FFFFFF" stroke-width="30" />
+                <path d="M 0 176 L 640 176" stroke="#C7CFC4" stroke-width="1.5" stroke-dasharray="6 6" />
+
+                <!-- Bajla Chowk Crossroad -->
+                <path d="M 240 0 L 240 400" stroke="#FFFFFF" stroke-width="24" />
+                <circle cx="240" cy="176" r="24" fill="#F6F7F4" stroke="#B7C2B4" stroke-width="3" />
+                <circle cx="240" cy="176" r="8" fill="#2F5233" opacity="0.45" />
+
+                <!-- Secondary Street -->
+                <path d="M 474 0 L 474 400" stroke="#FFFFFF" stroke-width="16" />
+
+                <!-- Labels -->
+                <text x="240" y="140" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#3B423B" font-weight="600">BAJLA CHOWK</text>
+                <text x="115" y="180" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#3B423B" letter-spacing="1.5">SSM JALAN RD</text>
+                <text x="556" y="180" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#3B423B" letter-spacing="1.5">SSM JALAN RD</text>
+
+                <!-- Kartikey Option Plaza -->
+                <rect x="308" y="228" width="132" height="46" rx="8" fill="#FFFFFF" stroke="#B7C2B4" stroke-width="1.5" />
+                <text x="374" y="248" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" font-weight="600" fill="#3B423B">Kartikey Option</text>
+                <text x="374" y="262" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" font-weight="600" fill="#3B423B">Plaza</text>
+
+                <!-- Dine X Divine Pulsing Pin (Algae Green + Charcoal) -->
+                <g transform="translate(374, 136)">
+                  <circle cx="0" cy="0" r="15" fill="#2F5233" opacity="0.32" class="pin-pulse" />
+                  <circle cx="0" cy="0" r="9" fill="#2F5233" stroke="#FFFFFF" stroke-width="3" />
+                  <rect x="-78" y="-44" width="156" height="28" rx="14" fill="#111411" />
+                  <text x="0" y="-26" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" font-weight="600" fill="#F6F7F4">Dine X Divine</text>
+                </g>
+
+                <!-- Compass -->
+                <g transform="translate(585, 55)">
+                  <circle cx="0" cy="0" r="18" fill="#FFFFFF" stroke="#C7CFC4" />
+                  <text x="0" y="4" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#111411">N</text>
+                </g>
+              </svg>
+            </div>
+            <div class="flex items-center justify-between pt-3 text-[11px] font-mono text-muted">
+              <span>ILLUSTRATIVE MAP · NOT TO SCALE</span>
+              <span>24.4844° N, 86.6942° E</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. INTERACTIVE FSSAI DECODER (#fssai) -->
+    <section id="fssai" class="reveal border-t border-hairline bg-surface/70 py-14 md:py-18">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+        <p class="font-mono text-xs uppercase tracking-widest text-algae mb-1.5">Food safety · Transparency</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal mb-2.5">
+          FSSAI, <span class="italic font-normal text-algae">decoded.</span>
+        </h2>
+        <p class="text-xs sm:text-sm text-secondary max-w-xl mx-auto mb-7">
+          Every food business in India carries a 14-digit FSSAI number. Tap any segment of this sample demo number to see what it means.
+        </p>
+
+        <div id="fssaiSegments" class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 mb-5"></div>
+        <div id="fssaiExplanation" class="bg-card border border-hairline rounded-2xl p-5 max-w-xl mx-auto text-left mb-6"></div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 text-xs font-mono">
+          <button
+            type="button"
+            onclick="copyText('12345678901234', 'Sample FSSAI number copied!')"
+            class="px-5 min-h-[44px] rounded-full bg-card border border-hairline hover:border-algae text-charcoal transition-colors"
+          >
+            Copy Number
+          </button>
+          <a
+            href="https://foscos.fssai.gov.in/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center px-5 min-h-[44px] rounded-full bg-charcoal text-parchment hover:bg-algae transition-colors"
+          >
+            Verify on FoSCoS ↗
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 11. FOOTER (#footer) -->
+  <footer id="footer" class="border-t border-charcoalSoft bg-charcoal text-parchment/90 pt-12 pb-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-parchment/15">
+        <div class="space-y-3">
+          <div class="font-serif text-3xl font-semibold text-parchment">
+            Dine <span class="italic text-algaeLight">X</span> Divine
+          </div>
+          <p class="text-xs text-parchment/75 leading-relaxed">
+            डाइन एक्स डिवाइन · Deoghar's First Café × Salon. Garden courtyard café, multi-cuisine kitchen &amp; unisex salon on SSM Jalan Rd, near Bajla Chowk.
+          </p>
+          <div class="font-mono text-xs text-parchment/90 pt-1">
+            <span id="liveClock">Loading IST...</span> · Deoghar
+          </div>
+        </div>
+
+        <div class="space-y-2 text-xs">
+          <h4 class="font-mono uppercase tracking-wider text-parchment/50 mb-2.5">Visit · यहाँ आइए</h4>
+          <p class="text-parchment/80 leading-relaxed">
+            Infront of Kartikey Option Plaza,<br />
+            SSM Jalan Rd, Near Bajla Chowk,<br />
+            Deoghar, Jharkhand 814112
+          </p>
+          <a href="https://www.google.com/maps/dir/?api=1&destination=24.48435060,86.69424040" target="_blank" rel="noopener noreferrer" class="inline-block text-algaeLight hover:text-white hover:underline pt-1">
+            Get Directions ↗
+          </a>
+        </div>
+
+        <div class="space-y-2 text-xs">
+          <h4 class="font-mono uppercase tracking-wider text-parchment/50 mb-2.5">Order &amp; Contact</h4>
+          <div><a href="#menu" class="hover:text-white transition-colors">Browse Menu · मेन्यू</a></div>
+          <div><a href="tel:+918877222288" class="hover:text-white transition-colors">+91 88772 22288</a></div>
+          <div>
+            <button type="button" onclick="openWhatsAppEnquiry('general')" class="text-algaeLight hover:text-white hover:underline">
+              WhatsApp Enquiry ↗
+            </button>
+          </div>
+          <div class="text-parchment/60">Open daily · 11:00 AM – 10:30 PM</div>
+        </div>
+
+        <div class="space-y-2 text-xs">
+          <h4 class="font-mono uppercase tracking-wider text-parchment/50 mb-2.5">On This Page</h4>
+          <div class="grid grid-cols-2 gap-y-2">
+            <a href="#spaces" class="hover:text-white transition-colors">Spaces</a>
+            <a href="#bento-gallery" class="hover:text-white transition-colors">Gallery</a>
+            <a href="#salon" class="hover:text-white transition-colors">Salon</a>
+            <a href="#menu" class="hover:text-white transition-colors">Menu</a>
+            <a href="#reviews" class="hover:text-white transition-colors">Reviews</a>
+            <a href="#visit" class="hover:text-white transition-colors">Visit</a>
+            <a href="#top" class="text-algaeLight hover:text-white hover:underline col-span-2 pt-1 font-medium">Back to top ↑</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-7 space-y-2.5 text-xs text-parchment/65 leading-relaxed">
+        <p>
+          <strong class="text-parchment/90">Demo Showcase Note:</strong> This website is an independent editorial demo built to showcase a mobile-first restaurant, café &amp; salon web experience for Dine X Divine, Deoghar. It is not the official website. All WhatsApp buttons open pre-filled messages to +91 88772 22288; no payments are processed on this site.
+        </p>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1 font-mono text-[11px]">
+          <span>© 2026 Dine X Divine · Deoghar (Demo) · धन्यवाद</span>
+          <span>Sample FSSAI No. (demo only): 12345678901234</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING ORDER SUMMARY BAR -->
+  <div id="floatingCartBar" class="hidden fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-md">
+    <button
+      type="button"
+      onclick="openOrderDrawer()"
+      class="w-full bg-algae text-parchment hover:bg-algaeDark transition-colors px-5 min-h-[50px] rounded-full shadow-xl flex items-center justify-between text-sm font-semibold"
+    >
+      <span class="font-mono text-xs">
+        <strong id="floatCartCount">0</strong> items · <strong id="floatCartTotal">₹0</strong>
+      </span>
+      <span>View Order · आर्डर देखें →</span>
+    </button>
+  </div>
+
+  <!-- FIXED MOBILE BOTTOM ACTION BAR -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-card/95 backdrop-blur-md border-t border-hairline px-3 pt-2 safe-bottom grid grid-cols-4 gap-2 text-[11px] font-semibold" aria-label="Mobile quick actions">
+    <a href="tel:+918877222288" class="flex flex-col items-center justify-center min-h-[44px] rounded-2xl bg-parchment border border-hairline text-charcoal">
+      <span>Call</span>
+    </a>
+    <a href="https://www.google.com/maps/dir/?api=1&destination=24.48435060,86.69424040" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center min-h-[44px] rounded-2xl bg-parchment border border-hairline text-charcoal">
+      <span>Directions</span>
+    </a>
+    <button type="button" onclick="openWhatsAppEnquiry('salon')" class="flex flex-col items-center justify-center min-h-[44px] rounded-2xl bg-algaeSoft border border-algae/25 text-algae">
+      <span>Salon</span>
+    </button>
+    <button type="button" onclick="openOrderDrawer()" class="flex items-center justify-center gap-1 min-h-[44px] rounded-2xl bg-charcoal text-parchment">
+      <span>Order</span>
+      <span id="mobileCartCount" class="font-mono text-[10px] bg-algae px-1.5 py-0.5 rounded-full">0</span>
+    </button>
+  </nav>
+
+  <!-- LIGHTBOX MODAL FOR BENTO GALLERY -->
+  <div
+    id="lightboxModal"
+    class="hidden fixed inset-0 z-50 bg-charcoal/90 backdrop-blur-sm flex items-center justify-center p-4"
+    onclick="closeLightbox()"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="relative max-w-3xl w-full bg-card rounded-3xl overflow-hidden border border-hairline shadow-2xl" onclick="event.stopPropagation()">
+      <button
+        type="button"
+        onclick="closeLightbox()"
+        class="absolute top-3 right-3 z-10 w-11 h-11 rounded-full bg-charcoal/85 text-parchment hover:bg-algae flex items-center justify-center text-sm transition-colors"
+        aria-label="Close photo preview"
+      >✕</button>
+
+      <div class="relative bg-charcoal">
+        <img id="lightboxImg" src="" alt="" class="w-full max-h-[68vh] object-cover" onerror="handleImgError(this, 'Dine X Divine')" />
+        <button type="button" onclick="stepLightbox(-1)" class="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-charcoal/80 text-parchment hover:bg-algae flex items-center justify-center" aria-label="Previous image">←</button>
+        <button type="button" onclick="stepLightbox(1)" class="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-charcoal/80 text-parchment hover:bg-algae flex items-center justify-center" aria-label="Next image">→</button>
+      </div>
+
+      <div class="px-5 py-4 flex items-center justify-between gap-4 bg-card">
+        <div>
+          <h4 id="lightboxTitle" class="font-serif text-xl sm:text-2xl font-semibold text-charcoal"></h4>
+          <p id="lightboxDesc" class="text-xs text-muted mt-0.5"></p>
+        </div>
+        <span id="lightboxCounter" class="font-mono text-xs text-muted shrink-0">1 / 6</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2-STEP ORDER DRAWER (Native Mobile Bottom Sheet -> Desktop Right Slide-Over) -->
+  <div id="orderDrawerBackdrop" class="hidden fixed inset-0 z-50 bg-charcoal/55 backdrop-blur-xs transition-opacity" onclick="closeOrderDrawer()"></div>
+  <aside
+    id="orderDrawer"
+    class="fixed inset-x-0 bottom-0 z-50 max-h-[88vh] rounded-t-3xl md:inset-y-0 md:left-auto md:right-0 md:max-h-none md:h-full md:w-full md:max-w-md md:rounded-none bg-card border-t md:border-t-0 md:border-l border-hairline shadow-2xl transform translate-y-full md:translate-y-0 md:translate-x-full transition-transform duration-300 flex flex-col"
+    aria-hidden="true"
+  >
+    <div class="md:hidden flex justify-center pt-2.5 pb-1">
+      <span class="w-10 h-1.5 rounded-full bg-hairline"></span>
+    </div>
+
+    <div class="px-5 sm:px-6 py-3.5 border-b border-hairline flex items-center justify-between">
+      <div>
+        <h3 class="font-serif text-2xl font-semibold text-charcoal">Your Order · आर्डर</h3>
+        <div class="flex items-center gap-2.5 text-[11px] font-mono mt-0.5">
+          <span id="step1Indicator" class="text-algae font-semibold">1. Order</span>
+          <span class="text-hairline">→</span>
+          <span id="step2Indicator" class="text-muted">2. Details</span>
+        </div>
+      </div>
+      <button type="button" onclick="closeOrderDrawer()" class="w-11 h-11 rounded-full border border-hairline hover:border-algae text-charcoal flex items-center justify-center text-sm" aria-label="Close order drawer">✕</button>
+    </div>
+
+    <!-- Step 1: Review Order & Order Type -->
+    <div id="drawerStep1" class="flex-1 overflow-y-auto px-5 sm:px-6 py-4 flex flex-col space-y-4">
+      <div>
+        <label class="block text-[11px] font-mono uppercase tracking-wider text-muted mb-2">Order Type</label>
+        <div id="orderTypePills" class="grid grid-cols-3 gap-2 text-xs font-medium"></div>
+      </div>
+
+      <div class="flex items-center justify-between text-xs font-mono text-muted pt-2 border-t border-hairline">
+        <span id="drawerItemSummary">0 items in your order</span>
+        <button type="button" onclick="clearCart()" class="text-algae hover:underline min-h-[36px] px-1">Clear all</button>
+      </div>
+
+      <div id="drawerCartList" class="space-y-3 flex-1"></div>
+    </div>
+
+    <!-- Step 2: Customer Details -->
+    <div id="drawerStep2" class="hidden flex-1 overflow-y-auto px-5 sm:px-6 py-4 space-y-4">
+      <button type="button" onclick="goToDrawerStep(1)" class="text-xs font-mono text-algae hover:underline min-h-[36px] inline-flex items-center">
+        ← Back to order items
+      </button>
+      <p class="text-xs text-muted leading-relaxed">
+        Your itemized order opens in WhatsApp addressed to <strong class="text-charcoal">+91 88772 22288</strong>.
+      </p>
+
+      <form id="orderForm" class="space-y-3" onsubmit="event.preventDefault(); sendWhatsAppOrder();">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-mono text-muted mb-1">Full Name *</label>
+            <input id="fName" type="text" required placeholder="e.g., Aarav Sharma" class="w-full min-h-[44px] bg-parchment border border-hairline rounded-xl px-3.5 text-sm focus:outline-none focus:border-algae" />
+          </div>
+          <div>
+            <label class="block text-xs font-mono text-muted mb-1">Mobile Number *</label>
+            <input id="fPhone" type="tel" required placeholder="10-digit mobile" class="w-full min-h-[44px] bg-parchment border border-hairline rounded-xl px-3.5 text-sm focus:outline-none focus:border-algae" />
+          </div>
+        </div>
+
+        <div id="deliveryAddressFields" class="space-y-3">
+          <div>
+            <label class="block text-xs font-mono text-muted mb-1">Delivery Address *</label>
+            <input id="fAddress" type="text" placeholder="House / Flat, Building, Street" class="w-full min-h-[44px] bg-parchment border border-hairline rounded-xl px-3.5 text-sm focus:outline-none focus:border-algae" />
+          </div>
+          <div>
+            <label class="block text-xs font-mono text-muted mb-1">Landmark (optional)</label>
+            <input id="fLandmark" type="text" placeholder="Near Bajla Chowk / Kartikey Option Plaza" class="w-full min-h-[44px] bg-parchment border border-hairline rounded-xl px-3.5 text-sm focus:outline-none focus:border-algae" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-mono text-muted mb-1">Special Notes (optional)</label>
+          <textarea id="fNotes" rows="2" placeholder="Less spicy, pasta choice (Penne/Spaghetti), pickup time..." class="w-full bg-parchment border border-hairline rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-algae"></textarea>
+        </div>
+      </form>
+    </div>
+
+    <!-- Drawer Footer -->
+    <div class="px-5 sm:px-6 py-4 border-t border-hairline bg-surface/80 space-y-2.5 safe-bottom">
+      <div class="flex items-center justify-between text-sm font-semibold text-charcoal">
+        <span>Subtotal (<span id="drawerOrderTypeLabel" class="font-mono text-xs font-normal text-muted">Delivery</span>)</span>
+        <span id="drawerSubtotal" class="font-mono text-base text-algae">₹0</span>
+      </div>
+
+      <button
+        id="drawerContinueBtn"
+        type="button"
+        onclick="goToDrawerStep(2)"
+        class="w-full bg-charcoal text-parchment hover:bg-algae disabled:opacity-40 transition-colors min-h-[48px] rounded-full text-sm font-semibold"
+      >
+        Continue to details →
+      </button>
+
+      <div id="drawerStep2Actions" class="hidden space-y-2">
+        <button
+          type="button"
+          onclick="sendWhatsAppOrder()"
+          class="w-full bg-algae text-parchment hover:bg-algaeDark transition-colors min-h-[48px] rounded-full text-sm font-semibold shadow-sm"
+        >
+          Send Order on WhatsApp ↗
+        </button>
+        <button
+          type="button"
+          onclick="copyOrderText()"
+          class="w-full bg-card border border-hairline hover:border-algae text-charcoal transition-colors min-h-[44px] rounded-full text-xs font-mono font-semibold"
+        >
+          Copy Order Text
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed top-20 right-4 z-50 bg-charcoal text-parchment text-xs font-mono px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300">
+    Copied!
+  </div>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    /* =====================================================================
+       PHOTO_MAP: 6 LOCAL RESTAURANT & SALON IMAGES
+       ===================================================================== */
+    const PHOTO_MAP = {
+      courtyardSunny: {
+        src: "./images/courtyard-sunny.jpg",
+        alt: "Sunny garden courtyard under trees with white wicker seating and flower shelf wall"
+      },
+      indoorCafe: {
+        src: "./images/indoor-cafe.jpg",
+        alt: "Indoor AC café with patterned vintage floor tiles and warm pendant lights"
+      },
+      salonMain: {
+        src: "./images/salon-main.jpg",
+        alt: "Sleek white-arched salon studio with black styling chairs and dark beamed ceiling"
+      },
+      salonWash: {
+        src: "./images/salon-wash.jpg",
+        alt: "Salon wash station and illuminated arched product alcove"
+      },
+      eveningTree: {
+        src: "./images/evening-tree.jpg",
+        alt: "Evening outdoor dining table under the tree trunk beside the floral wall"
+      },
+      floralCanopy: {
+        src: "./images/floral-canopy.jpg",
+        alt: "Sunlit floral shelf wall and tree canopy above outdoor tables"
+      }
+    };
+
+    function getPhotoSrc(key) { return PHOTO_MAP[key] ? PHOTO_MAP[key].src : ""; }
+
+    const WHATSAPP_NUMBER = "918877222288";
+    const RESTAURANT_LAT = 24.48435060;
+    const RESTAURANT_LNG = 86.69424040;
+
+    function handleImgError(img, label) {
+      if (img.dataset.fallbackApplied) return;
+      img.dataset.fallbackApplied = "1";
+      const safeLabel = (label || "Dine X Divine").replace(/[<>"]/g, "");
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450' viewBox='0 0 600 450'>
+        <rect width='600' height='450' fill='#ECEFE8'/>
+        <circle cx='300' cy='200' r='56' fill='#2F5233' opacity='0.18'/>
+        <text x='300' y='210' text-anchor='middle' font-family='Georgia, serif' font-size='26' fill='#111411'>${safeLabel}</text>
+        <text x='300' y='245' text-anchor='middle' font-family='monospace' font-size='13' fill='#5F685F'>Dine X Divine · Deoghar</text>
+      </svg>`;
+      img.src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    /* =====================================================================
+       EDITORIAL SECTIONS DATA
+       ===================================================================== */
+    const HERO_CARDS = [
+      { tag: "01 · बगीचा", title: "Garden Courtyard", subtitle: "Sunny outdoor seating under trees with white wicker chairs & floral wall.", photoKey: "courtyardSunny" },
+      { tag: "02 · इनडोर कैफ़े", title: "Indoor AC Café", subtitle: "Patterned vintage floor tiles, cozy chairs & warm pendant lighting.", photoKey: "indoorCafe" },
+      { tag: "03 · सैलून स्टूडियो", title: "The Divine Salon", subtitle: "Minimalist white-arched mirrors, black styling chairs & beamed ceiling.", photoKey: "salonMain" },
+      { tag: "04 · शाम की बैठक", title: "Evening Under the Tree", subtitle: "Unhurried dinners, sizzlers & cold coffee beside our floral wall.", photoKey: "eveningTree" }
+    ];
+
+    const SPACES = [
+      {
+        num: "01", name: "Garden Courtyard", hindi: "बगीचा", watermark: "बगीचा", tabId: "drinks",
+        desc: "Open-air dining under leafy trees and warm string lights—built for unhurried brunches, mocktails, cold coffees, and breezy conversations near Bajla Chowk.",
+        tags: ["Outdoor Seating", "String Lights", "Breezy Brunch"], photoKey: "courtyardSunny"
+      },
+      {
+        num: "02", name: "Indoor Café", hindi: "कैफ़े", watermark: "कैफ़े", tabId: "pizza",
+        desc: "Air-conditioned indoor dining hall featuring patterned vintage tiles, warm pendant lights, thin-crust pizzas, creamy pastas, and free Wi-Fi.",
+        tags: ["AC Dining", "Free Wi-Fi", "Cozy Tables"], photoKey: "indoorCafe"
+      },
+      {
+        num: "03", name: "The Divine Salon", hindi: "सैलून", watermark: "सैलून", tabId: "desserts",
+        desc: "Deoghar's first café-integrated unisex salon studio—offering precision haircuts, blowouts, hair spa, and festive grooming under the same roof.",
+        tags: ["Unisex Salon", "Hair Spa", "Styling Studio"], photoKey: "salonMain"
+      },
+      {
+        num: "04", name: "Celebrations", hindi: "उत्सव", watermark: "उत्सव", tabId: "sizzlers",
+        desc: "Host intimate birthday parties, anniversaries, and family dinners beneath our sunlit floral shelf wall with sizzling platters, fondues, and North Indian feasts.",
+        tags: ["Birthdays", "Anniversaries", "Group Platters"], photoKey: "floralCanopy"
+      }
+    ];
+
+    const BENTO_PHOTOS = [
+      { photoKey: "courtyardSunny", title: "Sunny Garden Courtyard · बगीचा", desc: "White wicker seating under leafy trees beside the floral shelf wall.", gridClass: "col-span-2 md:col-span-7 md:row-span-2 aspect-[16/10] md:aspect-auto md:min-h-[380px]" },
+      { photoKey: "indoorCafe", title: "Indoor AC Café · कैफ़े", desc: "Patterned vintage floor tiles, cozy chairs and warm pendant lights.", gridClass: "col-span-1 md:col-span-5 aspect-[4/3] md:aspect-auto md:min-h-[182px]" },
+      { photoKey: "salonMain", title: "The Divine Salon · सैलून", desc: "White-arched mirrors, black styling chairs and dark beamed ceiling.", gridClass: "col-span-1 md:col-span-5 aspect-[4/3] md:aspect-auto md:min-h-[182px]" },
+      { photoKey: "salonWash", title: "Wash Station & Alcove · हेयर स्पा", desc: "Illuminated arched product alcove and dedicated hair wash lounge.", gridClass: "col-span-1 md:col-span-4 aspect-[4/3]" },
+      { photoKey: "eveningTree", title: "Evening Under the Tree · शाम", desc: "Intimate outdoor dining table right beside the tree trunk and floral wall.", gridClass: "col-span-1 md:col-span-4 aspect-[4/3]" },
+      { photoKey: "floralCanopy", title: "Floral Wall & Canopy · उत्सव", desc: "Sunlit flower-pot wall and lush green canopy over courtyard tables.", gridClass: "col-span-2 md:col-span-4 aspect-[16/9] md:aspect-[4/3]" }
+    ];
+
+    const SALON_CARDS = [
+      { badge: "01 / 03 · STYLING STUDIO", title: "Haircuts & Styling · स्टाइलिंग", desc: "Precision cuts, blow-dries, and party styling in our bright, arched-mirror studio.", photoKey: "salonMain" },
+      { badge: "02 / 03 · HAIR SPA & CARE", title: "Wash Lounge & Hair Spa · हेयर स्पा", desc: "Nourishing scalp rituals, wash station, and pro salon haircare treatments.", photoKey: "salonWash" },
+      { badge: "03 / 03 · DINE AFTER", title: "Coffee After You Unwind · कॉफ़ी", desc: "Step straight from the salon chair to our courtyard for cold coffee and pizza.", photoKey: "eveningTree" }
+    ];
+
+    const RECEIPT_REVIEWS = [
+      {
+        billNo: "DXD-104", guest: "ANANYA S.", when: "1 MONTH AGO", rating: 5,
+        quote: "Loved the Paneer Shashlik Sizzler and Cold Coffee with Ice Cream! The outdoor courtyard under the trees is gorgeous.",
+        items: ["Paneer Sizzler .... 5/5", "Cold Coffee ....... 5/5", "Outdoor Seating ... 5/5"]
+      },
+      {
+        billNo: "DXD-109", guest: "ROHIT K.", when: "2 MONTHS AGO", rating: 4,
+        quote: "Great spot near Bajla Chowk for Cheese Alfredo Pasta and Thin-Crust Pizza. Quick service and cozy interiors.",
+        items: ["Cheese Alfredo .... 4/5", "Thin-Crust Pizza .. 4/5", "Great Service ..... 5/5"]
+      },
+      {
+        billNo: "DXD-115", guest: "KRISSHNAA Y.", when: "3 MONTHS AGO", rating: 4,
+        quote: "Service and atmosphere are a solid 5/5. Great vibe for evening hangouts with friends.",
+        items: ["Rara Gosth ........ 4/5", "Chicken Tacos ..... 4/5", "Cosy Atmosphere ... 5/5"]
+      },
+      {
+        billNo: "DXD-121", guest: "PRIYA M.", when: "3 WEEKS AGO", rating: 5,
+        quote: "Hosted a birthday dinner here. Awesome vegetarian selection, cheese fondue, and the in-house salon + café concept is so convenient!",
+        items: ["Cheese Fondue ..... 5/5", "Sizzling Brownie .. 5/5", "Birthday Setup .... 5/5"]
+      }
+    ];
+
+    // Black & Algae Green FSSAI Decoder Segments
+    const FSSAI_SEGMENTS = [
+      { code: "1", label: "01 Type", color: "border-charcoal text-charcoal bg-surface", title: "Digit 1 · Licence Type", desc: "Indicates whether the food business holds an FSSAI Licence or a basic Registration." },
+      { code: "23", label: "02 State", color: "border-algae text-algae bg-algaeSoft", title: "Digits 2–3 · State Code", desc: "Identifies the Indian state where the food business is registered." },
+      { code: "45", label: "03 Year", color: "border-algaeDark text-algaeDark bg-algaeSoft/70", title: "Digits 4–5 · Registration Year", desc: "Shows the last two digits of the year in which the licence was issued." },
+      { code: "678", label: "04 Office", color: "border-algaeLight text-algae bg-parchment", title: "Digits 6–8 · Enrolling Office", desc: "Represents the specific municipal or regional registering authority code." },
+      { code: "901234", label: "05 Business", color: "border-charcoal text-charcoal bg-surface", title: "Digits 9–14 · Business Number", desc: "The unique 6-digit serial number assigned to the individual food business operator." }
+    ];
+
+    /* =====================================================================
+       COMPLETE RECTIFIED MENU DATA (160+ EXACT ITEMS FROM PRINTED MENU)
+       ===================================================================== */
+    const MENU_TABS = [
+      { id: "sizzlers", label: "Sizzlers", hindi: "सिज़लर्स" },
+      { id: "mexican", label: "Mexican & Fondue", hindi: "मेक्सिकन · फॉन्ड्यू" },
+      { id: "continental", label: "Continental", hindi: "कॉन्टिनेंटल" },
+      { id: "pizza", label: "Pizza", hindi: "पिज़्ज़ा · थिन क्रस्ट" },
+      { id: "indian", label: "Indian", hindi: "भारतीय व्यंजन" },
+      { id: "soups", label: "Soups", hindi: "सूप" },
+      { id: "drinks", label: "Drinks", hindi: "ड्रिंक्स" },
+      { id: "desserts", label: "Desserts", hindi: "मिठाई · डेज़र्ट" }
+    ];
+
+    // Compact builder helpers for clean, readable menu catalog
+    let _dishSeq = 1;
+    const S = (name, price, veg, desc = "") => ({
+      id: `d${_dishSeq++}`,
+      name,
+      desc,
+      variants: [{ key: `v${_dishSeq}_0`, label: "", price, veg }]
+    });
+    const D = (name, p1, p2, desc = "", l1 = "Veg", v1 = true, l2 = "Chicken", v2 = false) => ({
+      id: `d${_dishSeq++}`,
+      name,
+      desc,
+      variants: [
+        { key: `v${_dishSeq}_1`, label: l1, price: p1, veg: v1 },
+        { key: `v${_dishSeq}_2`, label: l2, price: p2, veg: v2 }
+      ]
+    });
+
+    const MENU_CATALOG = [
+      // TAB 1: SIZZLERS
+      {
+        tabId: "sizzlers", title: "Veg Sizzler",
+        items: [
+          S("Asian Fire", 369, true, "Stir fried rice & noodles with veg ball, cottage cheese"),
+          S("Hot Pot Sizzler", 349, true, "Exotic veg, butter rice, spinach, sauté veggies, french fry"),
+          S("Veg Cutlet in Mexican Sauce", 369, true, "Mexican sauce, butter rice, sauté veg, spinach, french fry with Mexican sauce"),
+          S("Paneer Shashlik Sizzler", 399, true, "Cottage cheese, butter rice, sauté veggies, french fry, shashlik sauce"),
+          S("Stuff Mushroom in Smoked Barbeque Sauce", 399, true, "Fresh mushroom, butter rice, spinach, sauté veggies, french fry in home made barbeque sauce"),
+          S("Chef's Special Veg Sizzler", 499, true, "Veg cutlet with Mexican rice, noodles, sauté veggies, spinach, french fry cooked in tangy and spicy sauce"),
+          S("Grilled Paneer in American Barbeque Sauce", 399, true, "Grilled paneer with butter rice, spinach, sauté veggies, french fry in home made barbeque sauce")
+        ]
+      },
+      {
+        tabId: "sizzlers", title: "Non-Veg Sizzler",
+        items: [
+          S("Chef's Special Chicken Steak Sizzler", 499, false, "A hearty plate of juicy grilled chicken steak served on a sizzling platter with sauté veggies, herbed rice and in house sauces"),
+          S("Grilled Chicken in Brown Sauce", 469, false, "Grilled chicken with butter rice, caramelised onion, sauté veg, french fry"),
+          S("Grilled Chicken in Garlic Butter Sauce", 469, false, "Grilled chicken with butter rice, caramelised onion, sauté veggies, french fry"),
+          S("Grilled Chicken in Mexican Sauce", 469, false, "Grilled chicken with butter rice, caramelised onion, sauté veggies and french fry"),
+          S("Grilled Chicken in Peri-Peri Sauce", 469, false, "Grilled chicken with butter rice, caramelized onion, sauté veggies & french fry"),
+          S("Teppanyaki Chicken", 499, false, "Wok tossed noodles with stir fried rice, vegetable, chicken in teriyaki sauce")
+        ]
+      },
+
+      // TAB 2: MEXICAN & FONDUE
+      {
+        tabId: "mexican", title: "Mexican",
+        items: [
+          S("Burrito Bowl", 349, true, "Mexican rice, sour cream, nachos, kidney beans, corn, tomato salsa, guacamole salad and lettuce"),
+          S("Tex Mex Nachos", 249, true, "Nachos chips topped with lettuce, salsa, beans and cheese sauce"),
+          S("Nachos Platter", 299, true, "Nachos, kidney beans, sour cream, tomato salsa, cheese, lettuce"),
+          S("Mexican Rice with Salsa Chicken", 369, false, "Cooked rice with bell pepper, tomato, chilly, corn & beans"),
+          S("Mexican Rice with Salsa Veg", 289, true, "Cooked rice with bell pepper, tomato, chilly, corn & beans"),
+          S("Mexican Chilly Bean Tacos", 249, true, "Kidney beans, corn, jalapeno, lettuce topping with cream cheese"),
+          S("Paneer Tacos", 249, true, "Chunks of paneer, bell pepper in spicy tangy cheesy cream"),
+          S("Avocado Tacos", 289, true, "Tacos filled with creamy avocado slices, crunchy lettuce & a hint of lime, topped with drizzle of tangy sour cream and cheese"),
+          S("Chicken Tacos", 299, false, "Tacos shell filled with grilled chicken, lettuce, tomatoes, onions and cheese"),
+          S("Grilled Chicken Sausage Tacos", 299, false, "Grilled chicken sausages in tacos with lettuce, cheese in chipotle sauce")
+        ]
+      },
+      {
+        tabId: "mexican", title: "Fondue",
+        items: [
+          S("Cheese Fondue", 349, true, "Served with croutons, nachos, potato wedges and gherkins"),
+          S("Desi Treat", 399, true, "Served with croutons, paneer cube fried & butter tossed vegetable with potato wedges"),
+          S("Chocolate Fondue", 299, true, "Served with vanilla sponge, vanilla wafers, marshmallows, banana")
+        ]
+      },
+
+      // TAB 3: CONTINENTAL
+      {
+        tabId: "continental", title: "Pasta (Choice of Penne / Spaghetti)",
+        items: [
+          D("Pomodoro", 329, 369, "Tomato concasse cooked in garlic onion tempered with basil"),
+          D("Cheese Alfredo", 329, 369, "Cheesy white sauce with mushroom, herb & lots of cheese"),
+          D("Pink Sauce", 329, 369, "Creamy mixed pink sauce offering sweet & cheesy flavour"),
+          D("Masala Mafiya", 329, 369, "Indian spiced white sauce based on coriander & chilly"),
+          D("Pesto", 349, 389, "Pasta in creamy nutty pesto sauce"),
+          D("Spaghetti Aglio Olio", 329, 369, "No sauce pasta made with olive oil, garlic & herbs"),
+          S("Spaghetti Bolognese (Mutton)", 399, false, "Ground meat, tomatoes & soffrito, parmesan cheese")
+        ]
+      },
+      {
+        tabId: "continental", title: "Risotto",
+        items: [
+          D("Marinara Risotto", 319, 369, "Arborio rice cooked in marinara sauce & finished with whipped cream"),
+          D("Sundried Tomato Risotto", 319, 369, "Arborio rice, sundried tomato in rich tomato concasse"),
+          D("Formaggio Risotto", 319, 369, "Arborio rice, parmesan cheese, garlic, white wine & cream")
+        ]
+      },
+      {
+        tabId: "continental", title: "Baked Dish",
+        items: [
+          D("Lasagne", 329, 369, "Exotic veg, bell pepper baked layered pasta with cheese & tomato sauce"),
+          S("Veg Au Gratin", 349, true, "Exotic veg with herbs, white sauce & baked cheese"),
+          S("Chicken Exotica", 399, false, "Exotic veg & chicken with cheesy tomato sauce baked"),
+          S("Pineapple Mac N Cheese", 349, true, "Classic mac n cheese baked with twist of tangy sweet pineapple"),
+          S("Turkish Chicken", 399, false, "Grilled chicken marinated in yogurt n cheese served with hot plate")
+        ]
+      },
+      {
+        tabId: "continental", title: "Main Course",
+        items: [
+          S("Spinach Cottage Cheese in Garlic Sauce", 349, true, "Spinach cottage cheese served with tossed vegetable, mashed potato, herbs rice and garlic pepper sauce"),
+          S("Grilled Cottage Cheese in Peri-Peri Sauce", 349, true, "Grilled cottage cheese served with sauté vegetable, mashed potato, herb rice and peri-peri sauce"),
+          S("Grilled Chicken in Peri-Peri Sauce", 399, false, "Grilled chicken in black pepper sauce with veggies, herbs rice, mashed potato"),
+          S("Grilled Chicken in Black Bean Sauce", 399, false, "Grilled chicken in peri-peri sauce with veggies, herbs rice, mashed potato")
+        ]
+      },
+
+      // TAB 4: PIZZA
+      {
+        tabId: "pizza", title: "Garlic Breads & Bruschetta",
+        items: [
+          S("Cheese Garlic Bread", 199, true, "Bread toasted with butter, garlic & herbs"),
+          S("Stuffed Garlic Bread", 299, true, "Garlic bread stuffed with golden corn, cheese & jalapeno"),
+          S("Vegetable Bruschetta", 269, true, "Italian antipasto garlic bread topped with vegetable & olive"),
+          S("Avocado Tomato Bruschetta", 299, true, "Crispy French bread tossed with garlic cloves, topped with fresh tomato, avocado & basil"),
+          S("Jalapeno Cheese Chilly Toast", 299, true, "Cheesy toast topped with jalapeno & herbs")
+        ]
+      },
+      {
+        tabId: "pizza", title: "Veg Thin Crust Pizzas",
+        items: [
+          S("Margherita", 449, true, "Marinara sauce, mozzarella, tomato, basil leaf"),
+          S("Al-Fungi", 449, true, "Button mushroom, onion, olive, tomato sauce, mozzarella"),
+          S("Al-Fresco", 449, true, "Three bell pepper, olive, golden corn, tomato sauce, mozzarella"),
+          S("Classic Veg", 449, true, "Pomodoro sauce, mozzarella, onion, tomato, bell pepper, olive"),
+          S("Achari Paneer", 399, true, "Achari sauce, mozzarella, onion, bell pepper, tomato, paneer"),
+          S("Five Pepper", 449, true, "Marinara sauce, mozzarella, bell pepper, fresh green chilly, jalapeno"),
+          S("Paneer Makhani", 399, true, "Makhani sauce, mozzarella, paneer, onion, tomato, bell pepper"),
+          S("Mexican Veg", 399, true, "Mexican sauce, exotic vegetables, American corn, mozzarella"),
+          S("Paneer Chatpatta", 399, true, "Marinara sauce, paneer, mozzarella, peri-peri, onion"),
+          S("Cilantro Chilly Pesto Paneer", 449, true, "Cilantro pesto sauce, mozzarella, cottage cheese, bell pepper, onion, tomato"),
+          S("Veg Exotica", 449, true, "Marinara sauce, mozzarella, cheese, bell pepper, exotic vegetable & jalapeno")
+        ]
+      },
+      {
+        tabId: "pizza", title: "Non-Veg Thin Crust Pizzas",
+        items: [
+          S("Chicken Tikka Pizza", 469, false, "Makhani sauce, mozzarella, chicken, onion, tomato, bell pepper"),
+          S("The Hunter Pizza", 469, false, "Chicken, mushroom, olive, red paprika, marinara sauce, mozzarella"),
+          S("Barbeque Chicken Pizza", 499, false, "Barbeque chicken, onion, tomato & olive, mozzarella"),
+          S("Peri-Peri Chicken Pizza", 469, false, "Chicken peri peri, golden corn, red paprika & mozzarella"),
+          S("Supreme Chicken Pizza", 499, false, "Chicken sausage, onion & green pepper, marinara sauce, mozzarella")
+        ]
+      },
+
+      // TAB 5: INDIAN
+      {
+        tabId: "indian", title: "Veg Gravy",
+        items: [
+          S("Dine X Divine Spl Veg", 399, true), S("Veg Kolhapuri", 329, true), S("Vegetable Chatpata", 329, true),
+          S("Veg Diwani Handi", 329, true), S("Veg Lazeez", 349, true), S("Veg Jaipuri", 349, true),
+          S("Paneer Do Pyaza", 349, true), S("Aloo Do Pyaza", 299, true), S("Mushroom Do Pyaza", 349, true),
+          S("Paneer Chatpata", 349, true), S("Palak Paneer", 349, true), S("Paneer Kolhapuri", 349, true),
+          S("Paneer Lababdar", 349, true), S("Paneer Cheese Tikka Masala", 369, true), S("Paneer Latika", 369, true),
+          S("Tawa Paneer Babycorn Masala", 369, true), S("Paneer Peshwari Masala", 369, true), S("Kadai Paneer", 349, true),
+          S("Paneer Pasanda", 349, true), S("Shahi Paneer", 349, true), S("Paneer Angara", 369, true),
+          S("Mushroom Lachha Masala", 369, true), S("Dhingri Mattar Masala", 329, true), S("Mushroom Tikka Masala", 369, true),
+          S("Matar Methi Malai", 329, true), S("Soya Chap Tikka Masala", 349, true), S("Kaju Curry", 369, true),
+          S("Kaju Masala", 399, true), S("Kaju Kofta", 349, true), S("Malai Kofta", 349, true)
+        ]
+      },
+      {
+        tabId: "indian", title: "Non-Veg Gravy",
+        items: [
+          S("Chicken Punjabi", 429, false), S("Chicken Mughlai", 429, false), S("Chicken Saagwala", 429, false),
+          S("Dhaba Chicken", 429, false), S("Chicken Masala", 429, false), S("Kadahi Chicken", 429, false),
+          S("Chicken Butter Masala", 429, false), S("Chicken Do Pyaza", 429, false), S("Chicken Patiala", 449, false),
+          S("Chicken Kolhapuri", 429, false), S("Chicken Tikka Masala", 429, false), S("Chicken Tikka Lababdar", 429, false),
+          S("Chicken Bharta", 429, false),
+          D("Murg Massalam", 449, 749, "Rich royal spiced chicken preparation", "Half", false, "Full", false),
+          S("Chicken Angara", 449, false), S("Kandhari Chicken Bone/Boneless", 449, false),
+          S("Fish Tawa Masala Boneless", 399, false), S("Egg Masala / Curry", 249, false),
+          S("Mutton Rogan Josh", 529, false), S("Mutton Masala", 529, false),
+          S("Rara Gosth", 549, false), S("Prawn Masala", 469, false)
+        ]
+      },
+      {
+        tabId: "indian", title: "Dal",
+        items: [
+          S("Dal Fry", 199, true), S("Dal Tadka", 199, true), S("Dal Makhani", 269, true), S("Lasuni Dal Palak", 229, true)
+        ]
+      },
+      {
+        tabId: "indian", title: "Indian Breads",
+        items: [
+          S("Tandoori Roti Plain", 29, true), S("Tandoori Roti Butter", 39, true), S("Laccha Paratha", 79, true),
+          S("Naan Plain", 69, true), S("Naan Butter", 79, true), S("Cheese Chilly Garlic Naan", 129, true),
+          S("Garlic Naan", 99, true), S("Masala Kulcha", 99, true), S("Cheese Kulcha", 109, true),
+          S("Paneer Kulcha", 109, true), S("Chur-Chur Naan", 99, true),
+          S("Bread Basket", 299, true, "Roti, Missi Roti, Lacha Paratha, Cheese Garlic Naan, Masala Kulcha")
+        ]
+      },
+      {
+        tabId: "indian", title: "Rice & Biryani",
+        items: [
+          S("Steamed Rice", 149, true), S("Jeera Rice", 179, true), S("Kashmiri Pulao", 199, true),
+          S("Veg Pulao", 179, true), S("Veg Dum Biryani", 299, true), S("Paneer Tikka Dum Biryani", 319, true),
+          S("Chicken Dum Biryani", 349, false), S("Chicken Tikka Biryani", 369, false),
+          S("Egg Biryani", 299, false), S("Mutton Biryani", 399, false)
+        ]
+      },
+      {
+        tabId: "indian", title: "Accompaniments",
+        items: [
+          S("Masala Papad", 99, true), S("Roasted Papad", 39, true), S("Curd", 99, true),
+          S("Raita", 149, true, "Mix Veg / Pineapple / Fruit")
+        ]
+      },
+
+      // TAB 6: SOUPS
+      {
+        tabId: "soups", title: "Vegetable Soup",
+        items: [
+          S("Cream of Soup", 149, true, "Choice: Mushroom / Broccoli / Spinach"),
+          S("Wild Mushroom Soup", 159, true, "Pureed mushroom in a creamy base"),
+          S("Chilly Beans Soup Veg", 149, true, "Spicy stew of kidney beans, corn, peppers & tomatoes"),
+          S("Roasted Almond Broccoli", 169, true, "Protein rich creamy soup with delicious nutty flavour"),
+          S("Broccoli & Cheddar Soup", 169, true, "Broccoli & cheddar cheese with vegetables, broth, milk & seasoning"),
+          S("Tomato Basil", 149, true, "Rich & fragrant tomato soup served with croutons"),
+          S("Veg Minestrone", 149, true, "Fresh vegetable & pasta in hearty tomato broth"),
+          S("Veg Manchow", 149, true, "Chinese soup with soy chilly, veggies & fry noodles"),
+          S("Veg Lemon Corriander", 149, true, "Clear vegetable soup flavoured with lemon & coriander leaf"),
+          S("Tom Kha Kai Veg", 149, true, "Rich & creamy yet tangy & salty Thai coconut flavoured"),
+          S("Veg Sweet Corn", 149, true, "Cream sweet corn veggies with stock water"),
+          S("Veg Hot Garlic", 149, true, "Assorted vegetable stewed in hot n tangy consomme"),
+          S("Veg Hot & Sour", 149, true, "Fresh vegetable spicy & sour veg stock")
+        ]
+      },
+      {
+        tabId: "soups", title: "Chicken Soup",
+        items: [
+          S("Chicken Manchow", 169, false, "Chinese soup with soy chilly, veggies, chicken, egg & fry noodles"),
+          S("Chicken Minestrone", 169, false, "Fresh vegetable & chicken pasta in hearty tomato broth"),
+          S("Chicken Tom Kha Kai", 169, false, "Rich & creamy yet tangy & salty Thai coconut flavoured"),
+          S("Chicken Sweet Corn", 169, false, "Sweet corn, veggies, egg drop in chicken stock"),
+          S("Chicken Lemon Corriander", 169, false, "Clear chicken soup in a lemon & coriander flavoured broth"),
+          S("Chicken Hot Garlic", 169, false, "Assorted vegetable stewed in hot & tangy consomme"),
+          S("Chicken Hot & Sour", 169, false, "Chicken broth, egg, veggies, spicy & sour")
+        ]
+      },
+
+      // TAB 7: DRINKS
+      {
+        tabId: "drinks", title: "Mocktails",
+        items: [
+          S("Mojito Mint Lemon Flavours", 149, true, "Mint / Orange / Watermelon / Green Apple / Jamun / Cranberry"),
+          S("Blue Lagoon", 149, true), S("Kiwi Delight", 149, true), S("Strawberry Lime Cooler", 149, true),
+          S("Guava Mary", 169, true), S("Pina Colada", 169, true), S("Fruit Punch", 199, true),
+          S("Electric Blue", 169, true), S("Watermelon Sparkle", 169, true), S("Peach Blossom", 169, true),
+          S("Saffron Citrus", 169, true), S("Mint Ice Tea", 169, true)
+        ]
+      },
+      {
+        tabId: "drinks", title: "Milkshakes & Cold Coffee",
+        items: [
+          S("Milkshake", 169, true, "Vanilla / Chocolate / Mango / Blackcurrant / Strawberry"),
+          S("Cold Coffee with Ice Cream", 179, true), S("Cold Coffee Plain", 149, true),
+          S("Brownie Oreo Shake", 179, true), S("Peanut Butter Kaju", 199, true)
+        ]
+      },
+      {
+        tabId: "drinks", title: "Beverages",
+        items: [
+          S("Thums Up", 49, true), S("Coca-Cola / Diet Coke", 49, true), S("Sprite", 49, true),
+          S("Tea", 49, true), S("Hot Coffee", 79, true), S("Fresh Lime Soda Sweet/Salt", 79, true),
+          S("Masala Soft Drink", 79, true), S("Butter Milk Masala/Plain", 99, true),
+          S("Lassi", 129, true), S("Packaged Drinking Water", 20, true)
+        ]
+      },
+
+      // TAB 8: DESSERTS
+      {
+        tabId: "desserts", title: "Desserts · मिठाई",
+        items: [
+          S("Classic New York Cheese Cake", 169, true),
+          S("Choice of Cheese Cake", 199, true, "Blueberry / Nutella / Lotus Biscoff"),
+          S("Chocolate Brownie", 129, true),
+          S("Sizzling Brownie with Ice-Cream", 199, true),
+          S("Honey Noodles with Ice-Cream", 169, true),
+          S("Hot Gulab Jamun", 99, true),
+          S("Hot Gulab Jamun with Ice-Cream", 129, true),
+          S("Choice of Ice-Cream", 129, true, "Vanilla / Butterscotch / Chocolate"),
+          S("Tutti Frutti Ice-Cream", 149, true)
+        ]
+      }
+    ];
+
+    // Flat variant lookup map for O(1) cart totals & WhatsApp export
+    const VARIANT_MAP = {};
+    MENU_CATALOG.forEach(sec => {
+      sec.items.forEach(item => {
+        item.variants.forEach(v => {
+          VARIANT_MAP[v.key] = {
+            key: v.key,
+            displayName: v.label ? `${item.name} (${v.label})` : item.name,
+            price: v.price,
+            veg: v.veg
+          };
+        });
+      });
+    });
+
+    /* =====================================================================
+       APP STATE
+       ===================================================================== */
+    let heroIndex = 0;
+    let spaceIndex = 0;
+    let salonIndex = 0;
+    let lightboxIndex = 0;
+    let receiptIndex = 0;
+    let activeTab = "sizzlers";
+    let activeDietary = "all"; // 'all' | 'veg' | 'nonveg'
+    let searchQuery = "";
+    let fssaiActive = 0;
+    let orderType = "Delivery";
+    const cart = {}; // variantKey -> qty
+
+    /* =====================================================================
+       HERO 4-CARD SWIPEABLE DECK
+       ===================================================================== */
+    function renderHeroCards() {
+      const container = document.getElementById("heroCardStack");
+      document.getElementById("heroCardCounter").textContent = `0${heroIndex + 1} / 0${HERO_CARDS.length}`;
+      container.innerHTML = "";
+
+      HERO_CARDS.forEach((card, idx) => {
+        const offset = (idx - heroIndex + HERO_CARDS.length) % HERO_CARDS.length;
+        const isTop = offset === 0;
+        const el = document.createElement("div");
+        el.className = "grab-card absolute inset-0 rounded-3xl overflow-hidden border border-hairline shadow-xl transition-all duration-500 bg-charcoal";
+        el.style.transform = `translateY(${offset * 9}px) scale(${1 - offset * 0.04}) rotate(${offset === 0 ? 0 : offset === 1 ? 2.4 : offset === 2 ? -2.2 : 1.5}deg)`;
+        el.style.zIndex = HERO_CARDS.length - offset;
+        el.style.opacity = offset > 2 ? 0 : 1 - offset * 0.14;
+
+        el.innerHTML = `
+          <img data-photo-key="${card.photoKey}" src="${getPhotoSrc(card.photoKey)}" alt="${card.title}" class="w-full h-full object-cover" onerror="handleImgError(this, '${card.title}')" />
+          <div class="absolute inset-0 bg-gradient-to-t from-charcoal/92 via-charcoal/20 to-transparent p-5 sm:p-6 flex flex-col justify-between">
+            <span class="self-start font-mono text-[10px] tracking-widest uppercase bg-card/95 text-charcoal px-3 py-1 rounded-full">${card.tag}</span>
+            <div class="text-parchment">
+              <h3 class="font-serif text-2xl sm:text-3xl font-semibold leading-snug mb-1">${card.title}</h3>
+              <p class="text-xs text-parchment/90 leading-relaxed">${card.subtitle}</p>
+            </div>
+          </div>
+        `;
+        if (isTop) {
+          el.addEventListener("click", nextHeroCard);
+          attachSwipe(el, nextHeroCard, prevHeroCard);
+        }
+        container.appendChild(el);
+      });
+    }
+    function nextHeroCard() { heroIndex = (heroIndex + 1) % HERO_CARDS.length; renderHeroCards(); }
+    function prevHeroCard() { heroIndex = (heroIndex - 1 + HERO_CARDS.length) % HERO_CARDS.length; renderHeroCards(); }
+
+    /* =====================================================================
+       FOUR SPACES SWITCHER
+       ===================================================================== */
+    function renderSpaces() {
+      document.getElementById("spaceCounter").textContent = `${SPACES[spaceIndex].num} / 0${SPACES.length}`;
+      document.getElementById("spacePills").innerHTML = SPACES.map((s, i) => `
+        <button type="button" onclick="setSpace(${i})" class="snap-start shrink-0 px-4 min-h-[44px] rounded-full text-xs font-medium border transition-colors ${
+          i === spaceIndex ? "bg-charcoal text-parchment border-charcoal" : "bg-card text-secondary border-hairline hover:border-algae hover:text-algae"
+        }">
+          <span class="font-mono opacity-70 mr-1">${s.num}</span> ${s.name} · ${s.hindi}
+        </button>
+      `).join("");
+
+      const s = SPACES[spaceIndex];
+      document.getElementById("spaceCard").innerHTML = `
+        <div aria-hidden="true" class="pointer-events-none select-none absolute -bottom-5 right-4 font-hindi text-7xl sm:text-9xl font-bold text-charcoal/[0.045]">${s.watermark}</div>
+        <div class="md:col-span-5 rounded-2xl overflow-hidden bg-charcoal h-56 md:h-auto min-h-[240px] relative">
+          <img data-photo-key="${s.photoKey}" src="${getPhotoSrc(s.photoKey)}" alt="${s.name}" class="w-full h-full object-cover" onerror="handleImgError(this, '${s.name}')" />
+          <span class="absolute top-3 left-3 font-mono text-[10px] bg-card/95 text-charcoal px-2.5 py-1 rounded-full">${s.num} · ${s.hindi}</span>
+        </div>
+        <div class="md:col-span-7 flex flex-col justify-between space-y-4 relative z-10">
+          <div>
+            <p class="font-hindi text-xs font-semibold text-algae mb-1">${s.hindi}</p>
+            <h3 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal mb-2.5">${s.name}</h3>
+            <p class="text-sm sm:text-base text-secondary leading-relaxed mb-4">${s.desc}</p>
+            <div class="flex flex-wrap gap-2">
+              ${s.tags.map(t => `<span class="text-xs font-mono px-3 py-1 rounded-full bg-algaeSoft border border-algae/20 text-algae">${t}</span>`).join("")}
+            </div>
+          </div>
+          <div>
+            <button type="button" onclick="jumpToMenuTab('${s.tabId}')" class="inline-flex items-center gap-2 min-h-[44px] text-sm font-semibold text-charcoal hover:text-algae transition-colors">
+              Explore in Menu →
+            </button>
+          </div>
+        </div>
+      `;
+    }
+    function setSpace(i) { spaceIndex = i; renderSpaces(); }
+    function changeSpace(dir) { spaceIndex = (spaceIndex + dir + SPACES.length) % SPACES.length; renderSpaces(); }
+    function jumpToMenuTab(tabId) {
+      activeTab = tabId;
+      clearSearch(false);
+      renderCategoryTabs();
+      renderMenu();
+      document.getElementById("menu").scrollIntoView({ behavior: "smooth" });
+    }
+
+    /* =====================================================================
+       6-PHOTO BENTO GRID & LIGHTBOX
+       ===================================================================== */
+    function renderBentoGrid() {
+      document.getElementById("bentoGrid").innerHTML = BENTO_PHOTOS.map((item, idx) => `
+        <button type="button" onclick="openLightbox(${idx})" class="${item.gridClass} rounded-2xl overflow-hidden border border-hairline bg-charcoal relative text-left group focus:outline-none focus:ring-2 focus:ring-algae" aria-label="Inspect ${item.title}">
+          <img data-photo-key="${item.photoKey}" src="${getPhotoSrc(item.photoKey)}" alt="${item.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="handleImgError(this, '${item.title}')" />
+          <div class="absolute inset-0 bg-gradient-to-t from-charcoal/88 via-charcoal/15 to-transparent p-3.5 sm:p-4 flex flex-col justify-end">
+            <span class="font-mono text-[10px] text-parchment/75">0${idx + 1}</span>
+            <span class="text-xs sm:text-sm font-semibold text-parchment leading-snug">${item.title}</span>
+            <span class="hidden sm:block text-[11px] text-parchment/80 line-clamp-1 mt-0.5">${item.desc}</span>
+          </div>
+        </button>
+      `).join("");
+    }
+    function openLightbox(idx) { lightboxIndex = idx; updateLightbox(); document.getElementById("lightboxModal").classList.remove("hidden"); }
+    function updateLightbox() {
+      const item = BENTO_PHOTOS[lightboxIndex];
+      const img = document.getElementById("lightboxImg");
+      img.removeAttribute("data-fallback-applied");
+      img.setAttribute("data-photo-key", item.photoKey);
+      img.src = getPhotoSrc(item.photoKey);
+      img.alt = item.title;
+      document.getElementById("lightboxTitle").textContent = item.title;
+      document.getElementById("lightboxDesc").textContent = item.desc;
+      document.getElementById("lightboxCounter").textContent = `${lightboxIndex + 1} / ${BENTO_PHOTOS.length}`;
+    }
+    function stepLightbox(dir) { lightboxIndex = (lightboxIndex + dir + BENTO_PHOTOS.length) % BENTO_PHOTOS.length; updateLightbox(); }
+    function closeLightbox() { document.getElementById("lightboxModal").classList.add("hidden"); }
+
+    /* =====================================================================
+       SALON 3-CARD DECK
+       ===================================================================== */
+    function renderSalonDeck() {
+      const c = SALON_CARDS[salonIndex];
+      document.getElementById("salonCounter").textContent = `0${salonIndex + 1} / 0${SALON_CARDS.length}`;
+      document.getElementById("salonDeck").innerHTML = `
+        <div class="h-52 sm:h-60 bg-charcoal relative overflow-hidden">
+          <img data-photo-key="${c.photoKey}" src="${getPhotoSrc(c.photoKey)}" alt="${c.title}" class="w-full h-full object-cover" onerror="handleImgError(this, '${c.title}')" />
+          <span class="absolute top-3 left-3 font-mono text-[10px] tracking-wider bg-card/95 text-charcoal px-3 py-1 rounded-full">${c.badge}</span>
+        </div>
+        <div class="p-5">
+          <h3 class="font-serif text-2xl font-semibold text-charcoal mb-1.5">${c.title}</h3>
+          <p class="text-xs sm:text-sm text-secondary leading-relaxed">${c.desc}</p>
+        </div>
+      `;
+      document.getElementById("salonDots").innerHTML = SALON_CARDS.map((_, i) => `
+        <button type="button" onclick="setSalonCard(${i})" class="h-2.5 rounded-full transition-all ${i === salonIndex ? "w-7 bg-algae" : "w-2.5 bg-hairline"}" aria-label="Go to salon card ${i + 1}"></button>
+      `).join("");
+    }
+    function setSalonCard(i) { salonIndex = i; renderSalonDeck(); }
+    function changeSalonCard(dir) { salonIndex = (salonIndex + dir + SALON_CARDS.length) % SALON_CARDS.length; renderSalonDeck(); }
+
+    /* =====================================================================
+       WHATSAPP ENQUIRIES (+91 88772 22288)
+       ===================================================================== */
+    function openWhatsAppEnquiry(type) {
+      let msg = "Namaste Dine X Divine (Deoghar)! ";
+      if (type === "salon") msg += "I'd like to book a salon appointment.\n\nService (Haircut / Spa / Styling):\nPreferred Date & Time:\nName:";
+      else if (type === "event") msg += "I'd like to plan a birthday / anniversary celebration at Dine X Divine.\n\nOccasion:\nDate & Time:\nApprox. Guests:\nSeating (Garden Courtyard / Indoor Café):";
+      else msg += "I have a quick question about your café & salon.";
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+    }
+
+    /* =====================================================================
+       COMPLETE RECTIFIED MENU RENDERER (VEG/NON-VEG DOTS + DUAL VARIANTS)
+       ===================================================================== */
+    function vegDotHTML(isVeg, small = false) {
+      const box = small ? "w-3 h-3" : "w-3.5 h-3.5";
+      const dot = small ? "w-1.5 h-1.5" : "w-1.5 h-1.5";
+      const border = isVeg ? "border-green-700" : "border-red-600";
+      const fill = isVeg ? "bg-green-700" : "bg-red-600";
+      const title = isVeg ? "Vegetarian" : "Non-Vegetarian";
+      return `<span class="${box} rounded-[2px] border ${border} bg-white inline-flex items-center justify-center shrink-0" title="${title}" aria-label="${title}"><span class="${dot} rounded-full ${fill}"></span></span>`;
+    }
+
+    function renderDietaryFilters() {
+      const filters = [
+        { id: "all", label: "All", dot: "" },
+        { id: "veg", label: "Veg", dot: vegDotHTML(true, true) },
+        { id: "nonveg", label: "Non-Veg", dot: vegDotHTML(false, true) }
+      ];
+      document.getElementById("dietaryFilters").innerHTML = filters.map(f => `
+        <button
+          type="button"
+          onclick="setDietary('${f.id}')"
+          class="snap-start shrink-0 inline-flex items-center gap-1.5 px-3.5 min-h-[44px] rounded-full text-xs font-mono border transition-colors ${
+            activeDietary === f.id
+              ? "bg-charcoal text-parchment border-charcoal"
+              : "bg-card text-charcoal border-hairline hover:border-algae"
+          }"
+        >
+          ${f.dot}<span>${f.label}</span>
+        </button>
+      `).join("");
+    }
+
+    function setDietary(id) {
+      activeDietary = id;
+      renderDietaryFilters();
+      renderMenu();
+    }
+
+    function renderCategoryTabs() {
+      document.getElementById("categoryTabs").innerHTML = MENU_TABS.map(tab => `
+        <button
+          type="button"
+          onclick="setCategoryTab('${tab.id}')"
+          class="snap-start shrink-0 px-4 min-h-[44px] rounded-full text-xs font-medium border transition-colors ${
+            activeTab === tab.id && !searchQuery
+              ? "bg-algae text-parchment border-algae"
+              : "bg-card text-secondary border-hairline hover:border-algae hover:text-algae"
+          }"
+        >
+          ${tab.label} <span class="font-hindi opacity-75 ml-0.5">${tab.hindi}</span>
+        </button>
+      `).join("");
+    }
+
+    function setCategoryTab(tabId) {
+      activeTab = tabId;
+      if (searchQuery) clearSearch(false);
+      renderCategoryTabs();
+      renderMenu();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      document.getElementById("clearSearchBtn").classList.toggle("hidden", !searchQuery);
+      renderCategoryTabs();
+      renderMenu();
+    }
+
+    function clearSearch(rerender = true) {
+      searchQuery = "";
+      document.getElementById("menuSearch").value = "";
+      document.getElementById("clearSearchBtn").classList.add("hidden");
+      if (rerender) {
+        renderCategoryTabs();
+        renderMenu();
+      }
+    }
+
+    function resetMenuFilters() {
+      activeDietary = "all";
+      clearSearch(false);
+      renderDietaryFilters();
+      renderCategoryTabs();
+      renderMenu();
+    }
+
+    function renderVariantAction(v, compact = false) {
+      const qty = cart[v.key] || 0;
+      const labelPrefix = v.label ? `${vegDotHTML(v.veg, true)} <span>${v.label}</span> ` : "";
+      const priceText = `₹${v.price}`;
+
+      if (qty === 0) {
+        return `
+          <button
+            type="button"
+            onclick="updateCart('${v.key}', 1)"
+            class="inline-flex items-center gap-1.5 ${compact ? "px-3 min-h-[38px]" : "px-4 min-h-[40px]"} rounded-full border border-hairline bg-parchment hover:bg-algae hover:text-parchment hover:border-algae text-charcoal text-xs font-mono font-semibold transition-colors"
+          >
+            ${labelPrefix}<span>${compact ? priceText + " +" : "+ Add"}</span>
+          </button>
+        `;
+      }
+      return `
+        <div class="inline-flex items-center gap-1 bg-algae text-parchment rounded-full px-1.5 ${compact ? "min-h-[38px]" : "min-h-[40px]"} text-xs font-mono">
+          ${v.label ? `<span class="pl-1.5 pr-0.5 text-[11px] opacity-90">${v.label}</span>` : ""}
+          <button type="button" onclick="updateCart('${v.key}', -1)" class="w-7 h-7 rounded-full hover:bg-parchment/20 flex items-center justify-center text-sm" aria-label="Decrease quantity">−</button>
+          <span class="w-4 text-center font-semibold">${qty}</span>
+          <button type="button" onclick="updateCart('${v.key}', 1)" class="w-7 h-7 rounded-full hover:bg-parchment/20 flex items-center justify-center text-sm" aria-label="Increase quantity">+</button>
+        </div>
+      `;
+    }
+
+    function renderMenu() {
+      const container = document.getElementById("menuSections");
+      const empty = document.getElementById("menuEmptyState");
+      const searchBanner = document.getElementById("searchBanner");
+
+      // If searching, search across ALL 8 tabs; otherwise show activeTab
+      const sourceSections = searchQuery
+        ? MENU_CATALOG
+        : MENU_CATALOG.filter(sec => sec.tabId === activeTab);
+
+      let totalMatches = 0;
+      const renderedSections = [];
+
+      sourceSections.forEach(sec => {
+        const filteredItems = [];
+        sec.items.forEach(item => {
+          // Filter variants by Veg/Non-Veg
+          const matchingVariants = item.variants.filter(v => {
+            if (activeDietary === "veg") return v.veg === true;
+            if (activeDietary === "nonveg") return v.veg === false;
+            return true;
+          });
+          if (matchingVariants.length === 0) return;
+
+          // Filter by search query
+          if (searchQuery) {
+            const hay = `${item.name} ${item.desc} ${sec.title}`.toLowerCase();
+            if (!hay.includes(searchQuery)) return;
+          }
+
+          filteredItems.push({ ...item, visibleVariants: matchingVariants });
+        });
+
+        if (filteredItems.length > 0) {
+          totalMatches += filteredItems.length;
+          renderedSections.push({ title: sec.title, items: filteredItems });
+        }
+      });
+
+      if (searchQuery) {
+        searchBanner.classList.remove("hidden");
+        document.getElementById("searchBannerText").textContent = `Showing ${totalMatches} dish${totalMatches === 1 ? "" : "es"} matching "${searchQuery}" across all categories`;
+      } else {
+        searchBanner.classList.add("hidden");
+      }
+
+      if (renderedSections.length === 0) {
+        container.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+
+      empty.classList.add("hidden");
+      container.innerHTML = renderedSections.map(sec => `
+        <div>
+          <div class="flex items-baseline justify-between border-b border-hairline pb-2 mb-3.5">
+            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal">${sec.title}</h3>
+            <span class="font-mono text-xs text-muted">${sec.items.length} items</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            ${sec.items.map(item => {
+              const isDual = item.visibleVariants.length > 1;
+              const singleV = item.visibleVariants[0];
+              return `
+                <article class="bg-card border border-hairline rounded-2xl p-4 flex flex-col justify-between gap-2.5 hover:border-algae/50 transition-colors">
+                  <div>
+                    <div class="flex items-start justify-between gap-2">
+                      <div class="flex items-start gap-2 min-w-0">
+                        ${!isDual ? `<span class="mt-1">${vegDotHTML(singleV.veg)}</span>` : ""}
+                        <h4 class="font-semibold text-sm sm:text-base text-charcoal leading-snug">${item.name}</h4>
+                      </div>
+                      ${!isDual ? `<span class="font-mono text-sm font-semibold text-algae shrink-0">₹${singleV.price}</span>` : ""}
+                    </div>
+                    ${item.desc ? `<p class="text-xs text-muted mt-1 leading-relaxed">${item.desc}</p>` : ""}
+                  </div>
+                  <div class="flex flex-wrap items-center ${isDual ? "justify-start gap-2" : "justify-end"} pt-1">
+                    ${isDual
+                      ? item.visibleVariants.map(v => renderVariantAction(v, true)).join("")
+                      : renderVariantAction(singleV, false)
+                    }
+                  </div>
+                </article>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function updateCart(variantKey, delta) {
+      const next = (cart[variantKey] || 0) + delta;
+      if (next <= 0) delete cart[variantKey];
+      else cart[variantKey] = next;
+
+      renderMenu();
+      syncCartUI();
+
+      if (delta > 0) {
+        const navBtn = document.getElementById("navOrderBtn");
+        navBtn.classList.remove("cart-bounce");
+        void navBtn.offsetWidth;
+        navBtn.classList.add("cart-bounce");
+      }
+    }
+
+    function clearCart() {
+      Object.keys(cart).forEach(k => delete cart[k]);
+      renderMenu();
+      syncCartUI();
+    }
+
+    function getCartTotals() {
+      let count = 0;
+      let total = 0;
+      const items = [];
+      for (const [key, qty] of Object.entries(cart)) {
+        const meta = VARIANT_MAP[key];
+        if (meta && qty > 0) {
+          count += qty;
+          total += meta.price * qty;
+          items.push({ ...meta, qty });
+        }
+      }
+      return { count, total, items };
+    }
+
+    /* =====================================================================
+       2-STEP ORDER DRAWER
+       ===================================================================== */
+    function renderOrderTypePills() {
+      const types = ["Delivery", "Takeaway", "Dine-in Pre-order"];
+      document.getElementById("orderTypePills").innerHTML = types.map(t => `
+        <button type="button" onclick="setOrderType('${t}')" class="min-h-[44px] px-2 rounded-xl border text-center transition-colors ${
+          orderType === t ? "bg-charcoal text-parchment border-charcoal" : "bg-parchment text-secondary border-hairline hover:border-algae"
+        }">
+          ${t === "Dine-in Pre-order" ? "Dine-in" : t}
+        </button>
+      `).join("");
+      document.getElementById("drawerOrderTypeLabel").textContent = orderType;
+      document.getElementById("deliveryAddressFields").classList.toggle("hidden", orderType !== "Delivery");
+    }
+    function setOrderType(type) { orderType = type; renderOrderTypePills(); }
+
+    function syncCartUI() {
+      const { count, total, items } = getCartTotals();
+      document.getElementById("navCartCount").textContent = count;
+      document.getElementById("mobileCartCount").textContent = count;
+      document.getElementById("floatCartCount").textContent = count;
+      document.getElementById("floatCartTotal").textContent = `₹${total}`;
+      document.getElementById("floatingCartBar").classList.toggle("hidden", count === 0);
+
+      document.getElementById("drawerItemSummary").textContent = `${count} ${count === 1 ? "item" : "items"} in your order`;
+      document.getElementById("drawerSubtotal").textContent = `₹${total}`;
+      document.getElementById("drawerContinueBtn").disabled = count === 0;
+
+      const list = document.getElementById("drawerCartList");
+      if (items.length === 0) {
+        list.innerHTML = `
+          <div class="text-center py-10 border border-dashed border-hairline rounded-2xl px-4">
+            <p class="font-serif text-xl text-charcoal mb-1">Your order is empty</p>
+            <p class="text-xs text-muted mb-4">Add dishes from the menu and they'll appear here.</p>
+            <button type="button" onclick="closeOrderDrawer()" class="px-5 min-h-[44px] rounded-full bg-parchment border border-hairline text-charcoal text-xs font-mono hover:border-algae">
+              Browse Menu
+            </button>
+          </div>
+        `;
+      } else {
+        list.innerHTML = items.map(item => `
+          <div class="flex items-center justify-between gap-3 bg-parchment border border-hairline rounded-2xl p-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                ${vegDotHTML(item.veg, true)}
+                <span class="text-sm font-semibold text-charcoal truncate">${item.displayName}</span>
+              </div>
+              <div class="font-mono text-xs text-muted mt-0.5">₹${item.price} × ${item.qty} = ₹${item.price * item.qty}</div>
+            </div>
+            <div class="inline-flex items-center gap-1 bg-card border border-hairline rounded-full px-1 min-h-[38px] text-xs font-mono shrink-0 text-charcoal">
+              <button type="button" onclick="updateCart('${item.key}', -1)" class="w-8 h-8 rounded-full hover:bg-surface flex items-center justify-center">−</button>
+              <span class="w-4 text-center font-semibold">${item.qty}</span>
+              <button type="button" onclick="updateCart('${item.key}', 1)" class="w-8 h-8 rounded-full hover:bg-surface flex items-center justify-center">+</button>
+            </div>
+          </div>
+        `).join("");
+      }
+    }
+
+    function openOrderDrawer() {
+      syncCartUI();
+      renderOrderTypePills();
+      goToDrawerStep(1);
+      document.getElementById("orderDrawerBackdrop").classList.remove("hidden");
+      const drawer = document.getElementById("orderDrawer");
+      drawer.classList.remove("translate-y-full", "md:translate-x-full");
+      drawer.setAttribute("aria-hidden", "false");
+    }
+
+    function closeOrderDrawer() {
+      document.getElementById("orderDrawerBackdrop").classList.add("hidden");
+      const drawer = document.getElementById("orderDrawer");
+      drawer.classList.add("translate-y-full", "md:translate-x-full");
+      drawer.setAttribute("aria-hidden", "true");
+    }
+
+    function goToDrawerStep(step) {
+      const isStep1 = step === 1;
+      document.getElementById("drawerStep1").classList.toggle("hidden", !isStep1);
+      document.getElementById("drawerStep2").classList.toggle("hidden", isStep1);
+      document.getElementById("drawerContinueBtn").classList.toggle("hidden", !isStep1);
+      document.getElementById("drawerStep2Actions").classList.toggle("hidden", isStep1);
+      document.getElementById("step1Indicator").className = isStep1 ? "text-algae font-semibold" : "text-muted";
+      document.getElementById("step2Indicator").className = !isStep1 ? "text-algae font-semibold" : "text-muted";
+    }
+
+    function buildOrderMessage() {
+      const { items, total } = getCartTotals();
+      const name = document.getElementById("fName").value.trim() || "Guest";
+      const phone = document.getElementById("fPhone").value.trim() || "Not provided";
+      const address = document.getElementById("fAddress").value.trim();
+      const landmark = document.getElementById("fLandmark").value.trim();
+      const notes = document.getElementById("fNotes").value.trim();
+
+      const lines = [
+        "*Dine X Divine (Café & Salon) — Deoghar*",
+        `Order Type: ${orderType}`,
+        "------------------------------",
+        "*ORDER ITEMS:*",
+        ...items.map(i => `• ${i.veg ? "[Veg]" : "[Non-Veg]"} ${i.displayName} × ${i.qty} = ₹${i.price * i.qty}`),
+        "------------------------------",
+        `*Subtotal: ₹${total}*`,
+        "",
+        `*Customer:* ${name}`,
+        `*Mobile:* ${phone}`
+      ];
+      if (orderType === "Delivery" && address) lines.push(`*Address:* ${address}`);
+      if (orderType === "Delivery" && landmark) lines.push(`*Landmark:* ${landmark}`);
+      if (notes) lines.push(`*Notes:* ${notes}`);
+      return lines.join("\n");
+    }
+
+    function sendWhatsAppOrder() {
+      const { count } = getCartTotals();
+      if (count === 0) return;
+      const nameInput = document.getElementById("fName");
+      const phoneInput = document.getElementById("fPhone");
+      if (!nameInput.value.trim() || !phoneInput.value.trim()) {
+        showToast("Please enter your name & mobile number.");
+        if (!nameInput.value.trim()) nameInput.focus();
+        else phoneInput.focus();
+        return;
+      }
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(buildOrderMessage())}`, "_blank", "noopener,noreferrer");
+      showToast("Opening WhatsApp (+91 88772 22288)...");
+    }
+
+    function copyOrderText() {
+      if (getCartTotals().count === 0) return;
+      copyText(buildOrderMessage(), "Order text copied to clipboard!");
+    }
+
+    /* =====================================================================
+       THERMAL RECEIPT PRINTER
+       ===================================================================== */
+    function renderReceipt(animate = false) {
+      const container = document.getElementById("receiptContainer");
+      const r = RECEIPT_REVIEWS[receiptIndex];
+      document.getElementById("receiptCounter").textContent = `${receiptIndex + 1} / ${RECEIPT_REVIEWS.length}`;
+      const stars = "★".repeat(r.rating) + "☆".repeat(5 - r.rating);
+
+      container.innerHTML = `
+        <div class="text-center border-b border-dashed border-charcoal/25 pb-3 mb-3">
+          <div class="font-bold text-sm tracking-wider text-charcoal">DINE X DIVINE</div>
+          <div class="text-[10px] text-muted">CAFÉ · KITCHEN · SALON</div>
+          <div class="text-[10px] text-muted">SSM JALAN RD, BAJLA CHOWK, DEOGHAR</div>
+          <div class="text-[10px] text-muted">PH: +91 88772 22288</div>
+        </div>
+        <div class="flex justify-between text-[11px] mb-1">
+          <span>BILL NO: ${r.billNo}</span>
+          <span>${r.when}</span>
+        </div>
+        <div class="flex justify-between text-[11px] border-b border-dashed border-charcoal/25 pb-3 mb-3">
+          <span>GUEST: ${r.guest}</span>
+          <span>VIA GOOGLE</span>
+        </div>
+        <div class="text-center mb-3">
+          <div class="text-algae text-base tracking-widest">${stars}</div>
+          <p class="font-sans italic text-sm text-charcoal mt-1.5 leading-relaxed">“${r.quote}”</p>
+        </div>
+        <div class="border-t border-dashed border-charcoal/25 pt-3 mb-3 space-y-1 text-[11px] text-muted">
+          ${r.items.map(line => `<div>${line}</div>`).join("")}
+        </div>
+        <div class="border-t border-dashed border-charcoal/25 pt-3 flex justify-between font-bold text-xs text-charcoal">
+          <span>TOTAL RATING</span>
+          <span>${r.rating}.0 / 5</span>
+        </div>
+        <div class="text-center text-[10px] text-muted mt-3 tracking-widest">
+          THANK YOU · धन्यवाद · VISIT AGAIN!
+        </div>
+      `;
+
+      if (animate) {
+        container.classList.remove("receipt-tearing", "receipt-printing");
+        void container.offsetWidth;
+        container.classList.add("receipt-printing");
+      }
+    }
+
+    function tearAndPrintReceipt() {
+      const container = document.getElementById("receiptContainer");
+      const led = document.getElementById("printerFeedLed");
+      led.classList.replace("bg-algaeSoft/60", "bg-algaeLight");
+      container.classList.remove("receipt-printing");
+      container.classList.add("receipt-tearing");
+      setTimeout(() => {
+        receiptIndex = (receiptIndex + 1) % RECEIPT_REVIEWS.length;
+        renderReceipt(true);
+        setTimeout(() => led.classList.replace("bg-algaeLight", "bg-algaeSoft/60"), 300);
+      }, 260);
+    }
+
+    /* =====================================================================
+       FSSAI DECODER
+       ===================================================================== */
+    function renderFSSAI() {
+      document.getElementById("fssaiSegments").innerHTML = FSSAI_SEGMENTS.map((s, i) => `
+        <button type="button" onclick="setFSSAI(${i})" class="px-3.5 min-h-[54px] rounded-xl border-2 transition-all text-center ${
+          i === fssaiActive ? s.color + " scale-105 shadow-sm" : "bg-card text-charcoal border-hairline hover:border-algae"
+        }">
+          <div class="font-mono text-base sm:text-lg font-bold tracking-widest">${s.code}</div>
+          <div class="font-mono text-[10px] opacity-80">${s.label}</div>
+        </button>
+      `).join("");
+
+      const active = FSSAI_SEGMENTS[fssaiActive];
+      document.getElementById("fssaiExplanation").innerHTML = `
+        <div class="font-mono text-xs text-algae font-semibold mb-1">${active.title}</div>
+        <p class="text-sm text-secondary leading-relaxed">${active.desc}</p>
+      `;
+    }
+    function setFSSAI(i) { fssaiActive = i; renderFSSAI(); }
+
+    /* =====================================================================
+       GEOLOCATION DISTANCE & LIVE IST CLOCK
+       ===================================================================== */
+    function measureDistance() {
+      const out = document.getElementById("distanceResult");
+      out.classList.remove("hidden");
+      out.textContent = "Locating you...";
+      if (!navigator.geolocation) {
+        out.textContent = "Geolocation isn't supported on this device. Tap Get Directions to open Google Maps.";
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          const R = 6371;
+          const dLat = ((RESTAURANT_LAT - pos.coords.latitude) * Math.PI) / 180;
+          const dLon = ((RESTAURANT_LNG - pos.coords.longitude) * Math.PI) / 180;
+          const a = Math.sin(dLat / 2) ** 2 + Math.cos((pos.coords.latitude * Math.PI) / 180) * Math.cos((RESTAURANT_LAT * Math.PI) / 180) * Math.sin(dLon / 2) ** 2;
+          const km = R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+          out.textContent = `You are approx. ${km < 1 ? (km * 1000).toFixed(0) + " m" : km.toFixed(1) + " km"} away from Dine X Divine.`;
+        },
+        () => { out.textContent = "Location permission denied. Tap 'Get Directions' to view route distance on Google Maps."; },
+        { timeout: 8000 }
+      );
+    }
+
+    function updateISTClockAndStatus() {
+      try {
+        const now = new Date();
+        const istTime = new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", hour: "numeric", minute: "2-digit", hour12: true }).format(now);
+        const parts = new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", hour: "numeric", minute: "numeric", hour12: false }).formatToParts(now);
+        const mins = Number(parts.find(p => p.type === "hour").value) * 60 + Number(parts.find(p => p.type === "minute").value);
+        const isOpen = mins >= 11 * 60 && mins <= 22 * 60 + 30;
+
+        document.getElementById("liveClock").textContent = istTime;
+        const badge = document.getElementById("heroOpenStatus");
+        if (isOpen) {
+          badge.className = "inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-algaeSoft text-algae border border-algae/25 font-medium";
+          badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-algae animate-pulse"></span> Open daily · 11 AM – 10:30 PM`;
+        } else {
+          badge.className = "inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface text-charcoal border border-hairline font-medium";
+          badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-charcoal"></span> Closed now · Opens at 11 AM`;
+        }
+      } catch (e) {}
+    }
+
+    /* =====================================================================
+       UTILITIES
+       ===================================================================== */
+    function copyText(text, successMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); showToast(successMsg || "Copied!"); }
+      catch (e) { showToast("Could not copy automatically."); }
+      document.body.removeChild(ta);
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.remove("opacity-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add("opacity-0"), 2400);
+    }
+
+    function attachSwipe(el, onLeft, onRight) {
+      let startX = 0;
+      el.addEventListener("touchstart", e => { startX = e.changedTouches[0].screenX; }, { passive: true });
+      el.addEventListener("touchend", e => {
+        const diff = e.changedTouches[0].screenX - startX;
+        if (diff < -40) onLeft();
+        if (diff > 40) onRight();
+      }, { passive: true });
+    }
+
+    function initScrollReveal() {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+    }
+
+    /* =====================================================================
+       INIT
+       ===================================================================== */
+    window.addEventListener("DOMContentLoaded", () => {
+      renderHeroCards();
+      renderSpaces();
+      renderBentoGrid();
+      renderSalonDeck();
+      renderDietaryFilters();
+      renderCategoryTabs();
+      renderMenu();
+      renderOrderTypePills();
+      renderReceipt(false);
+      renderFSSAI();
+      syncCartUI();
+      updateISTClockAndStatus();
+      initScrollReveal();
+      setInterval(updateISTClockAndStatus, 30000);
+
+      const sDeck = document.getElementById("salonDeck");
+      sDeck.addEventListener("click", () => changeSalonCard(1));
+      attachSwipe(sDeck, () => changeSalonCard(1), () => changeSalonCard(-1));
+
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") {
+          closeOrderDrawer();
+          closeLightbox();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
